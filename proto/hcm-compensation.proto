@@ -22,7 +22,7 @@ option go_package = "./types/hcm";
 import "hcm-common.proto";
 import "l8common.proto";
 import "api.proto";
-import "aimask.proto";
+import "decorators.proto";
 
 // ============================================================================
 // COMPENSATION MANAGEMENT MESSAGES
@@ -82,12 +82,12 @@ message EmployeeCompensation {
   string compensation_id = 1;
   string employee_id = 2;
   CompensationType compensation_type = 3;
-  l8common.Money base_salary = 4 [(l8ai.AIMask) = true];
+  l8common.Money base_salary = 4 [(l8reflect.aimask) = true];
   PayFrequency pay_frequency = 5;
   string currency_id = 6;
   string salary_grade_id = 7;
   double compa_ratio = 8;            // Position in range
-  l8common.Money hourly_rate = 9 [(l8ai.AIMask) = true];
+  l8common.Money hourly_rate = 9 [(l8reflect.aimask) = true];
   double fte = 10;                   // Full-time equivalent
   int64 effective_date = 11;
   int64 end_date = 12;
@@ -116,10 +116,10 @@ message MeritIncrease {
   string increase_id = 1;
   string employee_id = 2;
   string merit_cycle_id = 3;
-  l8common.Money current_salary = 4 [(l8ai.AIMask) = true];
-  l8common.Money proposed_increase = 5 [(l8ai.AIMask) = true];
-  double proposed_percentage = 6 [(l8ai.AIMask) = true];
-  l8common.Money new_salary = 7 [(l8ai.AIMask) = true];
+  l8common.Money current_salary = 4 [(l8reflect.aimask) = true];
+  l8common.Money proposed_increase = 5 [(l8reflect.aimask) = true];
+  double proposed_percentage = 6 [(l8reflect.aimask) = true];
+  l8common.Money new_salary = 7 [(l8reflect.aimask) = true];
   l8common.Money budget_amount = 8;
   double compa_ratio_before = 9;
   double compa_ratio_after = 10;
@@ -127,11 +127,11 @@ message MeritIncrease {
 
   // Performance link
   string review_id = 12;
-  int32 performance_rating = 13 [(l8ai.AIMask) = true];
+  int32 performance_rating = 13 [(l8reflect.aimask) = true];
 
   // Recommendations
-  l8common.Money manager_recommended = 14 [(l8ai.AIMask) = true];
-  l8common.Money hr_approved = 15 [(l8ai.AIMask) = true];
+  l8common.Money manager_recommended = 14 [(l8reflect.aimask) = true];
+  l8common.Money hr_approved = 15 [(l8reflect.aimask) = true];
 
   // Effective date
   int64 effective_date = 16;
@@ -272,12 +272,12 @@ message BonusPayment {
   string reason = 5;
 
   // Amount
-  l8common.Money target_amount = 6 [(l8ai.AIMask) = true];
-  l8common.Money actual_amount = 7 [(l8ai.AIMask) = true];
-  double payout_percentage = 8 [(l8ai.AIMask) = true];
+  l8common.Money target_amount = 6 [(l8reflect.aimask) = true];
+  l8common.Money actual_amount = 7 [(l8reflect.aimask) = true];
+  double payout_percentage = 8 [(l8reflect.aimask) = true];
 
   // Performance factors
-  double individual_performance_factor = 9 [(l8ai.AIMask) = true];
+  double individual_performance_factor = 9 [(l8reflect.aimask) = true];
   double team_performance_factor = 10;
   double company_performance_factor = 11;
 

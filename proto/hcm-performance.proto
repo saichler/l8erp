@@ -21,7 +21,7 @@ option go_package = "./types/hcm";
 
 import "l8common.proto";
 import "api.proto";
-import "aimask.proto";
+import "decorators.proto";
 
 
 // ============================================================================
@@ -43,16 +43,16 @@ message PerformanceReview {
   // Ratings
   repeated CompetencyRating competencies = 8;
   repeated GoalRating goals = 9;
-  int32 overall_rating = 10 [(l8ai.AIMask) = true];         // 1-5 scale
-  string overall_rating_label = 11 [(l8ai.AIMask) = true];  // Exceeds, Meets, etc.
+  int32 overall_rating = 10 [(l8reflect.aimask) = true];         // 1-5 scale
+  string overall_rating_label = 11 [(l8reflect.aimask) = true];  // Exceeds, Meets, etc.
 
   // Comments
-  string employee_comments = 12 [(l8ai.AIMask) = true];
-  string manager_comments = 13 [(l8ai.AIMask) = true];
-  string summary = 14 [(l8ai.AIMask) = true];
+  string employee_comments = 12 [(l8reflect.aimask) = true];
+  string manager_comments = 13 [(l8reflect.aimask) = true];
+  string summary = 14 [(l8reflect.aimask) = true];
 
   // Development
-  string development_plan = 15 [(l8ai.AIMask) = true];
+  string development_plan = 15 [(l8reflect.aimask) = true];
   repeated string training_recommendations = 16;
 
   // Acknowledgment
@@ -63,7 +63,7 @@ message PerformanceReview {
 
   // Calibration
   bool is_calibrated = 21;
-  string calibration_notes = 22 [(l8ai.AIMask) = true];
+  string calibration_notes = 22 [(l8reflect.aimask) = true];
 
   map<string, string> custom_fields = 23;
   l8common.AuditInfo audit_info = 24;
@@ -105,18 +105,18 @@ enum ReviewType {
 message CompetencyRating {
   string competency_id = 1;
   string competency_name = 2;
-  int32 rating = 3 [(l8ai.AIMask) = true];
-  string rating_label = 4 [(l8ai.AIMask) = true];
-  string comments = 5 [(l8ai.AIMask) = true];
+  int32 rating = 3 [(l8reflect.aimask) = true];
+  string rating_label = 4 [(l8reflect.aimask) = true];
+  string comments = 5 [(l8reflect.aimask) = true];
 }
 
 message GoalRating {
   string goal_id = 1;
   string goal_name = 2;
-  int32 rating = 3 [(l8ai.AIMask) = true];
-  string rating_label = 4 [(l8ai.AIMask) = true];
+  int32 rating = 3 [(l8reflect.aimask) = true];
+  string rating_label = 4 [(l8reflect.aimask) = true];
   double completion_percentage = 5;
-  string comments = 6 [(l8ai.AIMask) = true];
+  string comments = 6 [(l8reflect.aimask) = true];
 }
 
 // @PrimeObject
@@ -255,10 +255,10 @@ enum RiskLevel {
 message SuccessionCandidate {
   string employee_id = 1;
   ReadinessLevel readiness = 2;
-  string development_needs = 3 [(l8ai.AIMask) = true];
+  string development_needs = 3 [(l8reflect.aimask) = true];
   repeated string development_actions = 4;
   int32 ranking = 5;
-  string notes = 6 [(l8ai.AIMask) = true];
+  string notes = 6 [(l8reflect.aimask) = true];
 }
 
 enum ReadinessLevel {
@@ -310,7 +310,7 @@ message Feedback {
 
   repeated FeedbackQuestion responses = 8;
 
-  string general_comments = 9 [(l8ai.AIMask) = true];
+  string general_comments = 9 [(l8reflect.aimask) = true];
   bool is_anonymous = 10;
 
   int64 requested_date = 11;
@@ -356,6 +356,6 @@ message FeedbackQuestion {
   string question_id = 1;
   string question_text = 2;
   string response_type = 3;          // rating, text, choice
-  int32 rating_response = 4 [(l8ai.AIMask) = true];
-  string text_response = 5 [(l8ai.AIMask) = true];
+  int32 rating_response = 4 [(l8reflect.aimask) = true];
+  string text_response = 5 [(l8reflect.aimask) = true];
 }

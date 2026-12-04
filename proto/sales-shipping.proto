@@ -21,7 +21,7 @@ option go_package = "./types/sales";
 import "sales-common.proto";
 import "l8common.proto";
 import "api.proto";
-import "aimask.proto";
+import "decorators.proto";
 
 // ============================================================================
 // SHIPPING AND DELIVERY MESSAGES
@@ -114,8 +114,8 @@ message SalesShippingDoc {
 message SalesDeliveryConfirm {
   string confirm_id = 1;
   int64 confirm_date = 2;
-  string received_by = 3 [(l8ai.AIMask) = true];
-  string signature_path = 4 [(l8ai.AIMask) = true];
+  string received_by = 3 [(l8reflect.aimask) = true];
+  string signature_path = 4 [(l8reflect.aimask) = true];
   string notes = 5;
   bool is_damaged = 6;
   string damage_description = 7;

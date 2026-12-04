@@ -21,7 +21,7 @@ option go_package = "./types/hcm";
 
 import "l8common.proto";
 import "api.proto";
-import "aimask.proto";
+import "decorators.proto";
 
 // ============================================================================
 // EQUITY, COMPENSATION STATEMENTS AND MARKET BENCHMARKS
@@ -38,16 +38,16 @@ message EquityGrant {
   string grant_number = 5;
 
   // Grant details
-  int64 shares_granted = 6 [(l8ai.AIMask) = true];
+  int64 shares_granted = 6 [(l8reflect.aimask) = true];
   l8common.Money grant_price = 7;             // Strike price for options
   l8common.Money fair_market_value = 8;
-  l8common.Money total_value = 9 [(l8ai.AIMask) = true];
+  l8common.Money total_value = 9 [(l8reflect.aimask) = true];
 
   // Vesting
   VestingSchedule vesting_schedule = 10;
-  int64 shares_vested = 11 [(l8ai.AIMask) = true];
-  int64 shares_unvested = 12 [(l8ai.AIMask) = true];
-  int64 shares_exercised = 13 [(l8ai.AIMask) = true];
+  int64 shares_vested = 11 [(l8reflect.aimask) = true];
+  int64 shares_unvested = 12 [(l8reflect.aimask) = true];
+  int64 shares_exercised = 13 [(l8reflect.aimask) = true];
   int64 shares_forfeited = 14;
   int64 shares_cancelled = 15;
 
@@ -135,36 +135,36 @@ message CompensationStatement {
   int64 as_of_date = 4;
 
   // Base compensation
-  l8common.Money base_salary = 5 [(l8ai.AIMask) = true];
-  l8common.Money hourly_equivalent = 6 [(l8ai.AIMask) = true];
+  l8common.Money base_salary = 5 [(l8reflect.aimask) = true];
+  l8common.Money hourly_equivalent = 6 [(l8reflect.aimask) = true];
 
   // Variable pay
-  l8common.Money bonus_target = 7 [(l8ai.AIMask) = true];
-  l8common.Money bonus_actual = 8 [(l8ai.AIMask) = true];
-  l8common.Money commissions = 9 [(l8ai.AIMask) = true];
+  l8common.Money bonus_target = 7 [(l8reflect.aimask) = true];
+  l8common.Money bonus_actual = 8 [(l8reflect.aimask) = true];
+  l8common.Money commissions = 9 [(l8reflect.aimask) = true];
 
   // Equity
-  l8common.Money equity_value = 10 [(l8ai.AIMask) = true];
-  int64 equity_shares = 11 [(l8ai.AIMask) = true];
+  l8common.Money equity_value = 10 [(l8reflect.aimask) = true];
+  int64 equity_shares = 11 [(l8reflect.aimask) = true];
 
   // Benefits
-  l8common.Money employer_health_contribution = 12 [(l8ai.AIMask) = true];
-  l8common.Money employer_dental_contribution = 13 [(l8ai.AIMask) = true];
-  l8common.Money employer_vision_contribution = 14 [(l8ai.AIMask) = true];
-  l8common.Money employer_life_contribution = 15 [(l8ai.AIMask) = true];
-  l8common.Money employer_disability_contribution = 16 [(l8ai.AIMask) = true];
-  l8common.Money employer_retirement_contribution = 17 [(l8ai.AIMask) = true];
-  l8common.Money employer_hsa_contribution = 18 [(l8ai.AIMask) = true];
+  l8common.Money employer_health_contribution = 12 [(l8reflect.aimask) = true];
+  l8common.Money employer_dental_contribution = 13 [(l8reflect.aimask) = true];
+  l8common.Money employer_vision_contribution = 14 [(l8reflect.aimask) = true];
+  l8common.Money employer_life_contribution = 15 [(l8reflect.aimask) = true];
+  l8common.Money employer_disability_contribution = 16 [(l8reflect.aimask) = true];
+  l8common.Money employer_retirement_contribution = 17 [(l8reflect.aimask) = true];
+  l8common.Money employer_hsa_contribution = 18 [(l8reflect.aimask) = true];
 
   // Other
-  l8common.Money employer_payroll_taxes = 19 [(l8ai.AIMask) = true];
-  l8common.Money other_benefits_value = 20 [(l8ai.AIMask) = true];
-  l8common.Money perks_value = 21 [(l8ai.AIMask) = true];
+  l8common.Money employer_payroll_taxes = 19 [(l8reflect.aimask) = true];
+  l8common.Money other_benefits_value = 20 [(l8reflect.aimask) = true];
+  l8common.Money perks_value = 21 [(l8reflect.aimask) = true];
 
   // Totals
-  l8common.Money total_cash_compensation = 22 [(l8ai.AIMask) = true];
-  l8common.Money total_benefits_value = 23 [(l8ai.AIMask) = true];
-  l8common.Money total_compensation = 24 [(l8ai.AIMask) = true];
+  l8common.Money total_cash_compensation = 22 [(l8reflect.aimask) = true];
+  l8common.Money total_benefits_value = 23 [(l8reflect.aimask) = true];
+  l8common.Money total_compensation = 24 [(l8reflect.aimask) = true];
 
   string pdf_url = 25;
   l8common.AuditInfo audit_info = 26;

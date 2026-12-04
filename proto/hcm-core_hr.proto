@@ -22,7 +22,7 @@ option go_package = "./types/hcm";
 import "hcm-common.proto";
 import "l8common.proto";
 import "api.proto";
-import "aimask.proto";
+import "decorators.proto";
 
 // ============================================================================
 // CORE HR MESSAGES
@@ -35,22 +35,22 @@ message Employee {
   string employee_number = 2;  // Company-assigned employee number
 
   // Personal information
-  string first_name = 3 [(l8ai.AIMask) = true];
-  string middle_name = 4 [(l8ai.AIMask) = true];
-  string last_name = 5 [(l8ai.AIMask) = true];
-  string preferred_name = 6 [(l8ai.AIMask) = true];
+  string first_name = 3 [(l8reflect.aimask) = true];
+  string middle_name = 4 [(l8reflect.aimask) = true];
+  string last_name = 5 [(l8reflect.aimask) = true];
+  string preferred_name = 6 [(l8reflect.aimask) = true];
   string suffix = 7;
-  int64 date_of_birth = 8 [(l8ai.AIMask) = true];
-  Gender gender = 9 [(l8ai.AIMask) = true];
-  MaritalStatus marital_status = 10 [(l8ai.AIMask) = true];
-  string nationality = 11 [(l8ai.AIMask) = true];
-  string citizenship = 12 [(l8ai.AIMask) = true];
-  string national_id = 13 [(l8ai.AIMask) = true];      // SSN, SIN, NI number, etc.
+  int64 date_of_birth = 8 [(l8reflect.aimask) = true];
+  Gender gender = 9 [(l8reflect.aimask) = true];
+  MaritalStatus marital_status = 10 [(l8reflect.aimask) = true];
+  string nationality = 11 [(l8reflect.aimask) = true];
+  string citizenship = 12 [(l8reflect.aimask) = true];
+  string national_id = 13 [(l8reflect.aimask) = true];      // SSN, SIN, NI number, etc.
   string national_id_type = 14; // Type of national ID
 
   // Contact information
-  repeated l8common.Address addresses = 15 [(l8ai.AIMask) = true];
-  repeated l8common.ContactInfo contacts = 16 [(l8ai.AIMask) = true];
+  repeated l8common.Address addresses = 15 [(l8reflect.aimask) = true];
+  repeated l8common.ContactInfo contacts = 16 [(l8reflect.aimask) = true];
   repeated EmergencyContact emergency_contacts = 17;
 
   // Employment information
@@ -59,7 +59,7 @@ message Employee {
   int64 hire_date = 20;
   int64 original_hire_date = 21;  // For rehires
   int64 termination_date = 22;
-  string termination_reason = 23 [(l8ai.AIMask) = true];
+  string termination_reason = 23 [(l8reflect.aimask) = true];
   bool is_rehire = 24;
 
   // Organizational placement
@@ -72,7 +72,7 @@ message Employee {
   string cost_center_id = 31;
 
   // Photo
-  string photo_url = 32 [(l8ai.AIMask) = true];
+  string photo_url = 32 [(l8reflect.aimask) = true];
 
   // Custom fields
   map<string, string> custom_fields = 33;

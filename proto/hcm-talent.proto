@@ -22,7 +22,7 @@ option go_package = "./types/hcm";
 import "hcm-common.proto";
 import "l8common.proto";
 import "api.proto";
-import "aimask.proto";
+import "decorators.proto";
 
 // ============================================================================
 // TALENT MANAGEMENT MESSAGES
@@ -107,13 +107,13 @@ enum RequisitionType {
 // Applicant represents a job applicant
 message Applicant {
   string applicant_id = 1;
-  string first_name = 2 [(l8ai.AIMask) = true];
-  string last_name = 3 [(l8ai.AIMask) = true];
-  string email = 4 [(l8ai.AIMask) = true];
-  string phone = 5 [(l8ai.AIMask) = true];
-  l8common.Address address = 6 [(l8ai.AIMask) = true];
-  string linkedin_url = 7 [(l8ai.AIMask) = true];
-  string portfolio_url = 8 [(l8ai.AIMask) = true];
+  string first_name = 2 [(l8reflect.aimask) = true];
+  string last_name = 3 [(l8reflect.aimask) = true];
+  string email = 4 [(l8reflect.aimask) = true];
+  string phone = 5 [(l8reflect.aimask) = true];
+  l8common.Address address = 6 [(l8reflect.aimask) = true];
+  string linkedin_url = 7 [(l8reflect.aimask) = true];
+  string portfolio_url = 8 [(l8reflect.aimask) = true];
 
   // Application source
   ApplicantSource source = 9;
@@ -121,8 +121,8 @@ message Applicant {
   string referrer_employee_id = 11;
 
   // Documents
-  string resume_url = 12 [(l8ai.AIMask) = true];
-  string cover_letter_url = 13 [(l8ai.AIMask) = true];
+  string resume_url = 12 [(l8reflect.aimask) = true];
+  string cover_letter_url = 13 [(l8reflect.aimask) = true];
   repeated string document_ids = 14;
 
   // Qualifications
@@ -131,10 +131,10 @@ message Applicant {
   repeated string skills = 17;
 
   // EEO data (optional, for compliance)
-  Gender gender = 18 [(l8ai.AIMask) = true];
-  string ethnicity = 19 [(l8ai.AIMask) = true];
-  bool is_veteran = 20 [(l8ai.AIMask) = true];
-  bool is_disabled = 21 [(l8ai.AIMask) = true];
+  Gender gender = 18 [(l8reflect.aimask) = true];
+  string ethnicity = 19 [(l8reflect.aimask) = true];
+  bool is_veteran = 20 [(l8reflect.aimask) = true];
+  bool is_disabled = 21 [(l8reflect.aimask) = true];
 
   int64 created_date = 22;
   map<string, string> custom_fields = 23;
@@ -202,9 +202,9 @@ message Application {
   int64 disposition_date = 12;
 
   // Rating
-  double overall_rating = 13 [(l8ai.AIMask) = true];
+  double overall_rating = 13 [(l8reflect.aimask) = true];
 
-  string notes = 14 [(l8ai.AIMask) = true];
+  string notes = 14 [(l8reflect.aimask) = true];
   map<string, string> custom_fields = 15;
   l8common.AuditInfo audit_info = 16;
 }
@@ -291,11 +291,11 @@ enum InterviewStatus {
 message InterviewFeedback {
   string feedback_id = 1;
   string interviewer_id = 2;
-  int32 overall_rating = 3 [(l8ai.AIMask) = true];          // 1-5
-  string recommendation = 4 [(l8ai.AIMask) = true];          // Hire, No Hire, etc.
-  string strengths = 5 [(l8ai.AIMask) = true];
-  string weaknesses = 6 [(l8ai.AIMask) = true];
-  string notes = 7 [(l8ai.AIMask) = true];
+  int32 overall_rating = 3 [(l8reflect.aimask) = true];          // 1-5
+  string recommendation = 4 [(l8reflect.aimask) = true];          // Hire, No Hire, etc.
+  string strengths = 5 [(l8reflect.aimask) = true];
+  string weaknesses = 6 [(l8reflect.aimask) = true];
+  string notes = 7 [(l8reflect.aimask) = true];
   int64 submitted_date = 8;
 }
 

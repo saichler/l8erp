@@ -21,7 +21,7 @@ option go_package = "./types/crm";
 import "crm-common.proto";
 import "l8common.proto";
 import "api.proto";
-import "aimask.proto";
+import "decorators.proto";
 
 // ============================================================================
 // FIELD SERVICE MESSAGES
@@ -68,15 +68,15 @@ message CrmServiceOrderList {
 message CrmTechnician {
   string technician_id = 1;
   string employee_id = 2;                  // cross-ref: HCM Employee
-  string name = 3 [(l8ai.AIMask) = true];
-  string email = 4 [(l8ai.AIMask) = true];
-  string phone = 5 [(l8ai.AIMask) = true];
+  string name = 3 [(l8reflect.aimask) = true];
+  string email = 4 [(l8reflect.aimask) = true];
+  string phone = 5 [(l8reflect.aimask) = true];
   CrmTechnicianStatus status = 6;
   repeated string skills = 7;
   string territory = 8;
-  l8common.Address home_location = 9 [(l8ai.AIMask) = true];
-  double hourly_rate = 10 [(l8ai.AIMask) = true];
-  double overtime_rate = 11 [(l8ai.AIMask) = true];
+  l8common.Address home_location = 9 [(l8reflect.aimask) = true];
+  double hourly_rate = 10 [(l8reflect.aimask) = true];
+  double overtime_rate = 11 [(l8reflect.aimask) = true];
   int32 max_daily_orders = 12;
   bool is_active = 13;
   map<string, string> custom_fields = 14;
@@ -168,7 +168,7 @@ message CrmServiceVisit {
   double travel_hours = 9;
   double travel_distance = 10;
   string work_performed = 11;
-  string customer_signature = 12 [(l8ai.AIMask) = true];
+  string customer_signature = 12 [(l8reflect.aimask) = true];
   int32 customer_rating = 13;
   string customer_feedback = 14;
   l8common.Money labor_cost = 15;

@@ -22,7 +22,7 @@ option go_package = "./types/hcm";
 import "hcm-common.proto";
 import "l8common.proto";
 import "api.proto";
-import "aimask.proto";
+import "decorators.proto";
 
 // ============================================================================
 // TIME AND ATTENDANCE MESSAGES
@@ -98,16 +98,16 @@ message TimeEntry {
 
   // Pay modifiers
   string pay_component_id = 15;
-  double hourly_rate = 16 [(l8ai.AIMask) = true];
+  double hourly_rate = 16 [(l8reflect.aimask) = true];
 
   TimeEntrySource source = 17;
   string notes = 18;
   bool is_billable = 19;
 
   // Location (for mobile clock)
-  double latitude = 20 [(l8ai.AIMask) = true];
-  double longitude = 21 [(l8ai.AIMask) = true];
-  string ip_address = 22 [(l8ai.AIMask) = true];
+  double latitude = 20 [(l8reflect.aimask) = true];
+  double longitude = 21 [(l8reflect.aimask) = true];
+  string ip_address = 22 [(l8reflect.aimask) = true];
 
   l8common.AuditInfo audit_info = 23;
 }
@@ -150,7 +150,7 @@ message LeaveRequest {
   double total_hours = 7;
   double total_days = 8;
   LeaveRequestStatus status = 9;
-  string reason = 10 [(l8ai.AIMask) = true];
+  string reason = 10 [(l8reflect.aimask) = true];
   bool is_partial_day = 11;
   string partial_day_type = 12;     // AM, PM, or specific hours
 

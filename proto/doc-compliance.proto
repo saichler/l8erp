@@ -22,7 +22,7 @@ option go_package = "./types/doc";
 import "doc-common.proto";
 import "l8common.proto";
 import "api.proto";
-import "aimask.proto";
+import "decorators.proto";
 
 // =====================
 // RETENTION POLICY
@@ -97,11 +97,11 @@ message DocAccessLog {
   string version_id = 3;                    // cross-ref: DocDocumentVersion
   DocAccessAction action = 4;
   string user_id = 5;                       // cross-ref: HCM Employee
-  string user_name = 6 [(l8ai.AIMask) = true];
+  string user_name = 6 [(l8reflect.aimask) = true];
   int64 access_date = 7;
-  string ip_address = 8 [(l8ai.AIMask) = true];
-  string user_agent = 9 [(l8ai.AIMask) = true];
-  string session_id = 10 [(l8ai.AIMask) = true];
+  string ip_address = 8 [(l8reflect.aimask) = true];
+  string user_agent = 9 [(l8reflect.aimask) = true];
+  string session_id = 10 [(l8reflect.aimask) = true];
   bool success = 11;
   string failure_reason = 12;
   string details = 13;
@@ -153,13 +153,13 @@ message DocAuditTrail {
   string entity_type = 5;                   // e.g., "document", "folder", "workflow"
   string entity_id = 6;
   string user_id = 7;                       // cross-ref: HCM Employee
-  string user_name = 8 [(l8ai.AIMask) = true];
+  string user_name = 8 [(l8reflect.aimask) = true];
   int64 timestamp = 9;
   string old_values = 10;                   // JSON of previous state
   string new_values = 11;                   // JSON of new state
   string change_summary = 12;
-  string ip_address = 13 [(l8ai.AIMask) = true];
-  string session_id = 14 [(l8ai.AIMask) = true];
+  string ip_address = 13 [(l8reflect.aimask) = true];
+  string session_id = 14 [(l8reflect.aimask) = true];
   map<string, string> custom_fields = 15;
   l8common.AuditInfo audit_info = 16;
 }

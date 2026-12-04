@@ -22,7 +22,7 @@ import "fin-common.proto";
 import "fin-accounts_payable.proto";
 import "l8common.proto";
 import "api.proto";
-import "aimask.proto";
+import "decorators.proto";
 
 // ============================================================================
 // ACCOUNTS RECEIVABLE MESSAGES
@@ -59,12 +59,12 @@ message CustomerList {
 message CustomerContact {
   string contact_id = 1;
   string customer_id = 2;
-  string first_name = 3 [(l8ai.AIMask) = true];
-  string last_name = 4 [(l8ai.AIMask) = true];
+  string first_name = 3 [(l8reflect.aimask) = true];
+  string last_name = 4 [(l8reflect.aimask) = true];
   string title = 5;
-  string email = 6 [(l8ai.AIMask) = true];
-  string phone = 7 [(l8ai.AIMask) = true];
-  string fax = 8 [(l8ai.AIMask) = true];
+  string email = 6 [(l8reflect.aimask) = true];
+  string phone = 7 [(l8reflect.aimask) = true];
+  string fax = 8 [(l8reflect.aimask) = true];
   bool is_primary = 9;
   bool is_active = 10;
   string notes = 11;
