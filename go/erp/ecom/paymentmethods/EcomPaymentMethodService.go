@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "MethodId", newEcomPaymentMethodServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newEcomPaymentMethodServiceCallback(vnic),
 		&ecom.EcomPaymentMethod{}, &ecom.EcomPaymentMethodList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

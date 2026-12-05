@@ -20,11 +20,12 @@ option go_package = "./types/sys";
 
 import "api.proto";
 import "l8common.proto";
+import "decorators.proto";
 
 // Stores which modules/sub-modules/services are disabled.
 // By default everything is enabled. Only disabled paths are stored.
 message SysModuleConfig {
-  string config_id = 1;
+  string config_id = 1 [(l8reflect.primary_key) = 1];
   // Dot-notation paths of disabled elements:
   //   "bi"                    - entire BI module disabled
   //   "hcm.learning"          - HCM Learning sub-module disabled

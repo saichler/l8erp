@@ -21,6 +21,7 @@ option go_package = "./types/lend";
 import "lend-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // LOANS
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // Loan represents an active loan with amortization, balances, and status
 message Loan {
-  string loan_id = 1;
+  string loan_id = 1 [(l8reflect.primary_key) = 1];
   string loan_number = 2;
   string product_id = 3;
   string application_id = 4;

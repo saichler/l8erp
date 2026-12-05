@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "CaptureId", newDocEmailCaptureServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newDocEmailCaptureServiceCallback(vnic),
 		&doc.DocEmailCapture{}, &doc.DocEmailCaptureList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

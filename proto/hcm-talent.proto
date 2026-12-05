@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // JobRequisition represents an open position to be filled
 message JobRequisition {
-  string requisition_id = 1;
+  string requisition_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string department_id = 3;
   string position_id = 4;
@@ -106,7 +106,7 @@ enum RequisitionType {
 // @PrimeObject
 // Applicant represents a job applicant
 message Applicant {
-  string applicant_id = 1;
+  string applicant_id = 1 [(l8reflect.primary_key) = 1];
   string first_name = 2 [(l8reflect.aimask) = true];
   string last_name = 3 [(l8reflect.aimask) = true];
   string email = 4 [(l8reflect.aimask) = true];
@@ -180,7 +180,7 @@ message ApplicantExperience {
 // @PrimeObject
 // Application represents a job application
 message Application {
-  string application_id = 1;
+  string application_id = 1 [(l8reflect.primary_key) = 1];
   string applicant_id = 2;
   string requisition_id = 3;
   ApplicationStatus status = 4;
@@ -302,7 +302,7 @@ message InterviewFeedback {
 // @PrimeObject
 // OnboardingTask represents an onboarding checklist item
 message OnboardingTask {
-  string task_id = 1;
+  string task_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string template_id = 3;            // Link to task template
   string name = 4;

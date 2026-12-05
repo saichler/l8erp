@@ -21,6 +21,7 @@ option go_package = "./types/lend";
 import "lend-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // LENDING COLLATERAL
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // LendCollateral represents a pledged collateral asset
 message LendCollateral {
-  string collateral_id = 1;
+  string collateral_id = 1 [(l8reflect.primary_key) = 1];
   string loan_id = 2;
   string credit_line_id = 3;
   string customer_id = 4;

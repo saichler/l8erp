@@ -21,6 +21,7 @@ option go_package = "./types/mfg";
 import "mfg-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // QUALITY PLAN MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // MfgQualityPlan represents a quality control plan
 message MfgQualityPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string plan_number = 2;
   string name = 3;
   string description = 4;
@@ -78,7 +79,7 @@ message MfgInspectionPoint {
 // @PrimeObject
 // MfgQualityInspection represents a quality inspection record
 message MfgQualityInspection {
-  string inspection_id = 1;
+  string inspection_id = 1 [(l8reflect.primary_key) = 1];
   string inspection_number = 2;
   string plan_id = 3;                    // cross-ref: MfgQualityPlan
   string work_order_id = 4;              // cross-ref: MfgWorkOrder (optional)
@@ -128,7 +129,7 @@ message MfgTestResult {
 // @PrimeObject
 // MfgNCR represents a non-conformance report
 message MfgNCR {
-  string ncr_id = 1;
+  string ncr_id = 1 [(l8reflect.primary_key) = 1];
   string ncr_number = 2;
   string title = 3;
   string description = 4;

@@ -21,6 +21,7 @@ option go_package = "./types/hcm";
 
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // LEARNING MANAGEMENT MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // Course represents a training course
 message Course {
-  string course_id = 1;
+  string course_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string code = 3;
   string title = 4;
@@ -123,7 +124,7 @@ enum CourseLevel {
 // @PrimeObject
 // CourseSession represents a scheduled course offering
 message CourseSession {
-  string session_id = 1;
+  string session_id = 1 [(l8reflect.primary_key) = 1];
   string course_id = 2;
   int64 start_date = 3;
   int64 end_date = 4;
@@ -158,7 +159,7 @@ enum SessionStatus {
 // @PrimeObject
 // CourseEnrollment represents an employee's course registration
 message CourseEnrollment {
-  string enrollment_id = 1;
+  string enrollment_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string course_id = 3;
   string session_id = 4;
@@ -199,7 +200,7 @@ enum CourseEnrollmentStatus {
 // @PrimeObject
 // Certification represents a certification definition
 message Certification {
-  string certification_id = 1;
+  string certification_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string code = 3;
   string description = 4;
@@ -245,7 +246,7 @@ enum CertificationType {
 // @PrimeObject
 // EmployeeCertification represents an employee's certification record
 message EmployeeCertification {
-  string employee_certification_id = 1;
+  string employee_certification_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string certification_id = 3;
   string certification_number = 4;
@@ -278,7 +279,7 @@ enum CertificationStatus {
 // @PrimeObject
 // Skill represents a skill definition
 message Skill {
-  string skill_id = 1;
+  string skill_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string code = 3;
   string description = 4;
@@ -314,7 +315,7 @@ message SkillLevelDefinition {
 // @PrimeObject
 // EmployeeSkill represents an employee's skill inventory
 message EmployeeSkill {
-  string employee_skill_id = 1;
+  string employee_skill_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string skill_id = 3;
   int32 proficiency_level = 4;       // 1-5 scale
@@ -338,7 +339,7 @@ message EmployeeSkillList {
 // @PrimeObject
 // TrainingRecord for compliance training tracking
 message TrainingRecord {
-  string record_id = 1;
+  string record_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string course_id = 3;
   string training_name = 4;

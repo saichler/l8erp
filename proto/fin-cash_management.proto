@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // BankAccount represents a bank account
 message BankAccount {
-  string bank_account_id = 1;
+  string bank_account_id = 1 [(l8reflect.primary_key) = 1];
   string account_name = 2;
   string bank_name = 3;
   string account_number_masked = 4 [(l8reflect.aimask) = true];
@@ -96,7 +96,7 @@ message BankReconciliation {
 // @PrimeObject
 // CashForecast represents a cash flow forecast
 message CashForecast {
-  string forecast_id = 1;
+  string forecast_id = 1 [(l8reflect.primary_key) = 1];
   string forecast_name = 2;
   int64 forecast_date = 3;
   int64 period_start = 4;
@@ -118,7 +118,7 @@ message CashForecastList {
 // @PrimeObject
 // FundTransfer represents a transfer between bank accounts
 message FundTransfer {
-  string transfer_id = 1;
+  string transfer_id = 1 [(l8reflect.primary_key) = 1];
   string from_bank_account_id = 2;
   string to_bank_account_id = 3;
   l8common.Money amount = 4;
@@ -138,7 +138,7 @@ message FundTransferList {
 // @PrimeObject
 // PettyCash represents a petty cash fund
 message PettyCash {
-  string petty_cash_id = 1;
+  string petty_cash_id = 1 [(l8reflect.primary_key) = 1];
   string fund_name = 2;
   string custodian_employee_id = 3;
   l8common.Money fund_limit = 4;

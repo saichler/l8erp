@@ -21,6 +21,7 @@ option go_package = "./types/crm";
 import "crm-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // CUSTOMER SERVICE MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // CrmCase represents a customer support case/ticket
 message CrmCase {
-  string case_id = 1;
+  string case_id = 1 [(l8reflect.primary_key) = 1];
   string case_number = 2;
   string subject = 3;
   string description = 4;
@@ -73,7 +74,7 @@ message CrmCaseComment {
 // @PrimeObject
 // CrmKBArticle represents a knowledge base article
 message CrmKBArticle {
-  string article_id = 1;
+  string article_id = 1 [(l8reflect.primary_key) = 1];
   string article_number = 2;
   string title = 3;
   string summary = 4;
@@ -102,7 +103,7 @@ message CrmKBArticleList {
 // @PrimeObject
 // CrmSLA represents a service level agreement
 message CrmSLA {
-  string sla_id = 1;
+  string sla_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   int32 first_response_minutes = 4;
@@ -124,7 +125,7 @@ message CrmSLAList {
 // @PrimeObject
 // CrmEscalation represents an escalation rule or record
 message CrmEscalation {
-  string escalation_id = 1;
+  string escalation_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   CrmEscalationLevel level = 4;
@@ -147,7 +148,7 @@ message CrmEscalationList {
 // @PrimeObject
 // CrmSurvey represents a customer satisfaction survey
 message CrmSurvey {
-  string survey_id = 1;
+  string survey_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   CrmSurveyStatus status = 4;

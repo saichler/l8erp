@@ -30,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // ScmCarrier represents a shipping carrier or freight provider
 message ScmCarrier {
-  string carrier_id = 1;
+  string carrier_id = 1 [(l8reflect.primary_key) = 1];
   string code = 2;
   string name = 3;
   ScmCarrierType carrier_type = 4;
@@ -50,7 +50,7 @@ message ScmCarrierList {
 // @PrimeObject
 // ScmFreightRate represents a shipping rate for a carrier and route
 message ScmFreightRate {
-  string rate_id = 1;
+  string rate_id = 1 [(l8reflect.primary_key) = 1];
   string carrier_id = 2;
   string origin = 3;
   string destination = 4;
@@ -72,7 +72,7 @@ message ScmFreightRateList {
 // @PrimeObject
 // ScmShipment represents a shipment of goods
 message ScmShipment {
-  string shipment_id = 1;
+  string shipment_id = 1 [(l8reflect.primary_key) = 1];
   string shipment_number = 2;
   string carrier_id = 3;
   string origin_warehouse_id = 4;
@@ -100,7 +100,7 @@ message ScmShipmentList {
 // @PrimeObject
 // ScmRoute represents a shipping route
 message ScmRoute {
-  string route_id = 1;
+  string route_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string origin = 4;
@@ -121,7 +121,7 @@ message ScmRouteList {
 // @PrimeObject
 // ScmLoadPlan represents a load planning for a shipment
 message ScmLoadPlan {
-  string load_plan_id = 1;
+  string load_plan_id = 1 [(l8reflect.primary_key) = 1];
   string shipment_id = 2;
   string vehicle_id = 3;
   double total_weight = 4;
@@ -167,7 +167,7 @@ message ScmFreightAudit {
 // @PrimeObject
 // ScmReturnAuthorization represents a return merchandise authorization (RMA)
 message ScmReturnAuthorization {
-  string rma_id = 1;
+  string rma_id = 1 [(l8reflect.primary_key) = 1];
   string rma_number = 2;
   string customer_id = 3;           // Cross-ref: FIN Customer
   string original_shipment_id = 4;

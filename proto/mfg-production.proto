@@ -23,6 +23,7 @@ import "mfg-shopfloor.proto";
 import "mfg-costing.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // WORK ORDER MESSAGES
@@ -31,7 +32,7 @@ import "api.proto";
 // @PrimeObject
 // MfgWorkOrder represents a manufacturing work order
 message MfgWorkOrder {
-  string work_order_id = 1;
+  string work_order_id = 1 [(l8reflect.primary_key) = 1];
   string work_order_number = 2;
   string item_id = 3;                    // cross-ref: SCM Item (finished good)
   string bom_id = 4;                     // cross-ref: MfgBom
@@ -98,7 +99,7 @@ message MfgWorkOrderOp {
 // @PrimeObject
 // MfgProductionOrder represents a production order (higher level than work order)
 message MfgProductionOrder {
-  string prod_order_id = 1;
+  string prod_order_id = 1 [(l8reflect.primary_key) = 1];
   string order_number = 2;
   string customer_id = 3;                // cross-ref: FIN Customer (optional)
   string sales_order_id = 4;             // cross-ref: Sales Order (optional)

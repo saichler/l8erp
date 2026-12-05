@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // PayStructure defines pay grades and salary scales
 message PayStructure {
-  string pay_structure_id = 1;
+  string pay_structure_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string name = 3;
   string code = 4;
@@ -68,7 +68,7 @@ message PayStep {
 // @PrimeObject
 // PayComponent represents an earning, deduction, or tax item
 message PayComponent {
-  string component_id = 1;
+  string component_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string code = 3;
   string name = 4;
@@ -145,7 +145,7 @@ enum CalculationType {
 // @PrimeObject
 // PayrollRun represents a payroll processing batch
 message PayrollRun {
-  string payroll_run_id = 1;
+  string payroll_run_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string name = 3;
   PayPeriod pay_period = 4;
@@ -202,7 +202,7 @@ enum PayrollRunType {
 // @PrimeObject
 // Payslip represents an individual employee's pay stub
 message Payslip {
-  string payslip_id = 1;
+  string payslip_id = 1 [(l8reflect.primary_key) = 1];
   string payroll_run_id = 2;
   string employee_id = 3;
   PayPeriod pay_period = 4;
@@ -278,7 +278,7 @@ message TaxWithholdingList {
 // @PrimeObject
 // TaxWithholding represents employee tax elections
 message TaxWithholding {
-  string withholding_id = 1;
+  string withholding_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   TaxType tax_type = 3;
   string tax_jurisdiction = 4;       // Federal, state code, locality
@@ -320,7 +320,7 @@ message DirectDepositList {
 // @PrimeObject
 // DirectDeposit represents bank account information for payment
 message DirectDeposit {
-  string direct_deposit_id = 1;
+  string direct_deposit_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string account_name = 3 [(l8reflect.aimask) = true];
   string bank_name = 4;
@@ -358,7 +358,7 @@ message GarnishmentList {
 // @PrimeObject
 // Garnishment represents court-ordered deductions
 message Garnishment {
-  string garnishment_id = 1;
+  string garnishment_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   GarnishmentType garnishment_type = 3;
   string case_number = 4 [(l8reflect.aimask) = true];
@@ -405,7 +405,7 @@ message YearEndDocumentList {
 // @PrimeObject
 // YearEndDocument represents W-2, T4, and other year-end tax documents
 message YearEndDocument {
-  string document_id = 1;
+  string document_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   int32 tax_year = 3;
   YearEndDocumentType document_type = 4;

@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "CareerPathId", newCareerPathServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newCareerPathServiceCallback(vnic),
 		&hcm.CareerPath{}, &hcm.CareerPathList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

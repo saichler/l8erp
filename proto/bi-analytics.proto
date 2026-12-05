@@ -21,6 +21,7 @@ option go_package = "./types/bi";
 import "bi-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // ANALYTICS MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // BiDataCube represents an OLAP data cube
 message BiDataCube {
-  string cube_id = 1;
+  string cube_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string data_source_id = 4;                // cross-ref: BiDataSource
@@ -51,7 +52,7 @@ message BiDataCubeList {
 // @PrimeObject
 // BiAnalysisModel represents an analysis/ML model
 message BiAnalysisModel {
-  string model_id = 1;
+  string model_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   BiModelType model_type = 4;
@@ -95,7 +96,7 @@ message BiPrediction {
 // @PrimeObject
 // BiTrendAnalysis represents a trend analysis
 message BiTrendAnalysis {
-  string analysis_id = 1;
+  string analysis_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string data_source_id = 4;                // cross-ref: BiDataSource
@@ -122,7 +123,7 @@ message BiTrendAnalysisList {
 // @PrimeObject
 // BiScenario represents a what-if scenario
 message BiScenario {
-  string scenario_id = 1;
+  string scenario_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   BiScenarioType scenario_type = 4;
@@ -146,7 +147,7 @@ message BiScenarioList {
 // @PrimeObject
 // BiBenchmark represents a benchmark comparison
 message BiBenchmark {
-  string benchmark_id = 1;
+  string benchmark_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string category = 4;

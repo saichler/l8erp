@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // CrmLead represents a sales lead or prospect
 message CrmLead {
-  string lead_id = 1;
+  string lead_id = 1 [(l8reflect.primary_key) = 1];
   string first_name = 2 [(l8reflect.aimask) = true];
   string last_name = 3 [(l8reflect.aimask) = true];
   string email = 4 [(l8reflect.aimask) = true];
@@ -64,7 +64,7 @@ message CrmLeadList {
 // @PrimeObject
 // CrmLeadSource represents a source of leads
 message CrmLeadSource {
-  string source_id = 1;
+  string source_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   CrmLeadSourceType source_type = 4;
@@ -82,7 +82,7 @@ message CrmLeadSourceList {
 // @PrimeObject
 // CrmLeadScore represents lead scoring rules and models
 message CrmLeadScore {
-  string score_id = 1;
+  string score_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string field_name = 4;
@@ -119,7 +119,7 @@ message CrmLeadActivity {
 // @PrimeObject
 // CrmLeadAssign represents lead assignment rules
 message CrmLeadAssign {
-  string assignment_id = 1;
+  string assignment_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string criteria_field = 4;

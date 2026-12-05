@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "CobraEventId", newCOBRAEventServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newCOBRAEventServiceCallback(vnic),
 		&hcm.COBRAEvent{}, &hcm.COBRAEventList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

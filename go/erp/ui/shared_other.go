@@ -15,95 +15,95 @@ import (
 
 func registerBiTypes(resources ifs.IResources) {
 	// Reporting
-	common.RegisterType(resources, &bi.BiReport{}, &bi.BiReportList{}, "ReportId")
-	common.RegisterType(resources, &bi.BiReportTemplate{}, &bi.BiReportTemplateList{}, "TemplateId")
+	common.RegisterType(resources, &bi.BiReport{}, &bi.BiReportList{}, "")
+	common.RegisterType(resources, &bi.BiReportTemplate{}, &bi.BiReportTemplateList{}, "")
 
 	// Dashboards
-	common.RegisterType(resources, &bi.BiDashboard{}, &bi.BiDashboardList{}, "DashboardId")
-	common.RegisterType(resources, &bi.BiKPI{}, &bi.BiKPIList{}, "KpiId")
+	common.RegisterType(resources, &bi.BiDashboard{}, &bi.BiDashboardList{}, "")
+	common.RegisterType(resources, &bi.BiKPI{}, &bi.BiKPIList{}, "")
 
 	// Analytics
-	common.RegisterType(resources, &bi.BiDataCube{}, &bi.BiDataCubeList{}, "CubeId")
-	common.RegisterType(resources, &bi.BiAnalysisModel{}, &bi.BiAnalysisModelList{}, "ModelId")
-	common.RegisterType(resources, &bi.BiTrendAnalysis{}, &bi.BiTrendAnalysisList{}, "AnalysisId")
-	common.RegisterType(resources, &bi.BiScenario{}, &bi.BiScenarioList{}, "ScenarioId")
-	common.RegisterType(resources, &bi.BiBenchmark{}, &bi.BiBenchmarkList{}, "BenchmarkId")
+	common.RegisterType(resources, &bi.BiDataCube{}, &bi.BiDataCubeList{}, "")
+	common.RegisterType(resources, &bi.BiAnalysisModel{}, &bi.BiAnalysisModelList{}, "")
+	common.RegisterType(resources, &bi.BiTrendAnalysis{}, &bi.BiTrendAnalysisList{}, "")
+	common.RegisterType(resources, &bi.BiScenario{}, &bi.BiScenarioList{}, "")
+	common.RegisterType(resources, &bi.BiBenchmark{}, &bi.BiBenchmarkList{}, "")
 
 	// Data Management
-	common.RegisterType(resources, &bi.BiDataSource{}, &bi.BiDataSourceList{}, "SourceId")
-	common.RegisterType(resources, &bi.BiETLJob{}, &bi.BiETLJobList{}, "JobId")
-	common.RegisterType(resources, &bi.BiDataQualityRule{}, &bi.BiDataQualityRuleList{}, "RuleId")
-	common.RegisterType(resources, &bi.BiMasterDataConfig{}, &bi.BiMasterDataConfigList{}, "ConfigId")
-	common.RegisterType(resources, &bi.BiDataGovernance{}, &bi.BiDataGovernanceList{}, "GovernanceId")
+	common.RegisterType(resources, &bi.BiDataSource{}, &bi.BiDataSourceList{}, "")
+	common.RegisterType(resources, &bi.BiETLJob{}, &bi.BiETLJobList{}, "")
+	common.RegisterType(resources, &bi.BiDataQualityRule{}, &bi.BiDataQualityRuleList{}, "")
+	common.RegisterType(resources, &bi.BiMasterDataConfig{}, &bi.BiMasterDataConfigList{}, "")
+	common.RegisterType(resources, &bi.BiDataGovernance{}, &bi.BiDataGovernanceList{}, "")
 }
 
 func registerDocTypes(resources ifs.IResources) {
 	// Storage
-	common.RegisterType(resources, &doc.DocDocument{}, &doc.DocDocumentList{}, "DocumentId")
-	common.RegisterType(resources, &doc.DocFolder{}, &doc.DocFolderList{}, "FolderId")
-	common.RegisterType(resources, &doc.DocCategory{}, &doc.DocCategoryList{}, "CategoryId")
-	common.RegisterType(resources, &doc.DocTag{}, &doc.DocTagList{}, "TagId")
+	common.RegisterType(resources, &doc.DocDocument{}, &doc.DocDocumentList{}, "")
+	common.RegisterType(resources, &doc.DocFolder{}, &doc.DocFolderList{}, "")
+	common.RegisterType(resources, &doc.DocCategory{}, &doc.DocCategoryList{}, "")
+	common.RegisterType(resources, &doc.DocTag{}, &doc.DocTagList{}, "")
 
 	// Workflow
-	common.RegisterType(resources, &doc.DocApprovalWorkflow{}, &doc.DocApprovalWorkflowList{}, "WorkflowId")
+	common.RegisterType(resources, &doc.DocApprovalWorkflow{}, &doc.DocApprovalWorkflowList{}, "")
 
 	// Integration
-	common.RegisterType(resources, &doc.DocTemplate{}, &doc.DocTemplateList{}, "TemplateId")
-	common.RegisterType(resources, &doc.DocEmailCapture{}, &doc.DocEmailCaptureList{}, "CaptureId")
-	common.RegisterType(resources, &doc.DocScanJob{}, &doc.DocScanJobList{}, "ScanJobId")
+	common.RegisterType(resources, &doc.DocTemplate{}, &doc.DocTemplateList{}, "")
+	common.RegisterType(resources, &doc.DocEmailCapture{}, &doc.DocEmailCaptureList{}, "")
+	common.RegisterType(resources, &doc.DocScanJob{}, &doc.DocScanJobList{}, "")
 
 	// Compliance
-	common.RegisterType(resources, &doc.DocRetentionPolicy{}, &doc.DocRetentionPolicyList{}, "PolicyId")
-	common.RegisterType(resources, &doc.DocLegalHold{}, &doc.DocLegalHoldList{}, "HoldId")
-	common.RegisterType(resources, &doc.DocArchiveJob{}, &doc.DocArchiveJobList{}, "JobId")
+	common.RegisterType(resources, &doc.DocRetentionPolicy{}, &doc.DocRetentionPolicyList{}, "")
+	common.RegisterType(resources, &doc.DocLegalHold{}, &doc.DocLegalHoldList{}, "")
+	common.RegisterType(resources, &doc.DocArchiveJob{}, &doc.DocArchiveJobList{}, "")
 }
 
 func registerEcomTypes(resources ifs.IResources) {
 	// Catalog
-	common.RegisterType(resources, &ecom.EcomProduct{}, &ecom.EcomProductList{}, "ProductId")
-	common.RegisterType(resources, &ecom.EcomCategory{}, &ecom.EcomCategoryList{}, "CategoryId")
-	common.RegisterType(resources, &ecom.EcomAttribute{}, &ecom.EcomAttributeList{}, "AttributeId")
+	common.RegisterType(resources, &ecom.EcomProduct{}, &ecom.EcomProductList{}, "")
+	common.RegisterType(resources, &ecom.EcomCategory{}, &ecom.EcomCategoryList{}, "")
+	common.RegisterType(resources, &ecom.EcomAttribute{}, &ecom.EcomAttributeList{}, "")
 
 	// Orders
-	common.RegisterType(resources, &ecom.EcomOrder{}, &ecom.EcomOrderList{}, "OrderId")
-	common.RegisterType(resources, &ecom.EcomReturn{}, &ecom.EcomReturnList{}, "ReturnId")
+	common.RegisterType(resources, &ecom.EcomOrder{}, &ecom.EcomOrderList{}, "")
+	common.RegisterType(resources, &ecom.EcomReturn{}, &ecom.EcomReturnList{}, "")
 
 	// Customers
-	common.RegisterType(resources, &ecom.EcomCustomer{}, &ecom.EcomCustomerList{}, "CustomerId")
-	common.RegisterType(resources, &ecom.EcomWishlist{}, &ecom.EcomWishlistList{}, "WishlistId")
-	common.RegisterType(resources, &ecom.EcomCart{}, &ecom.EcomCartList{}, "CartId")
+	common.RegisterType(resources, &ecom.EcomCustomer{}, &ecom.EcomCustomerList{}, "")
+	common.RegisterType(resources, &ecom.EcomWishlist{}, &ecom.EcomWishlistList{}, "")
+	common.RegisterType(resources, &ecom.EcomCart{}, &ecom.EcomCartList{}, "")
 
 	// Promotions
-	common.RegisterType(resources, &ecom.EcomPromotion{}, &ecom.EcomPromotionList{}, "PromotionId")
-	common.RegisterType(resources, &ecom.EcomCoupon{}, &ecom.EcomCouponList{}, "CouponId")
-	common.RegisterType(resources, &ecom.EcomPriceRule{}, &ecom.EcomPriceRuleList{}, "RuleId")
-	common.RegisterType(resources, &ecom.EcomShippingMethod{}, &ecom.EcomShippingMethodList{}, "MethodId")
-	common.RegisterType(resources, &ecom.EcomPaymentMethod{}, &ecom.EcomPaymentMethodList{}, "MethodId")
+	common.RegisterType(resources, &ecom.EcomPromotion{}, &ecom.EcomPromotionList{}, "")
+	common.RegisterType(resources, &ecom.EcomCoupon{}, &ecom.EcomCouponList{}, "")
+	common.RegisterType(resources, &ecom.EcomPriceRule{}, &ecom.EcomPriceRuleList{}, "")
+	common.RegisterType(resources, &ecom.EcomShippingMethod{}, &ecom.EcomShippingMethodList{}, "")
+	common.RegisterType(resources, &ecom.EcomPaymentMethod{}, &ecom.EcomPaymentMethodList{}, "")
 }
 
 func registerCompTypes(resources ifs.IResources) {
 	// Regulatory
-	common.RegisterType(resources, &comp.CompRegulation{}, &comp.CompRegulationList{}, "RegulationId")
-	common.RegisterType(resources, &comp.CompCertification{}, &comp.CompCertificationList{}, "CertificationId")
+	common.RegisterType(resources, &comp.CompRegulation{}, &comp.CompRegulationList{}, "")
+	common.RegisterType(resources, &comp.CompCertification{}, &comp.CompCertificationList{}, "")
 
 	// Internal Controls
-	common.RegisterType(resources, &comp.CompControl{}, &comp.CompControlList{}, "ControlId")
-	common.RegisterType(resources, &comp.CompPolicyDocument{}, &comp.CompPolicyDocumentList{}, "PolicyId")
-	common.RegisterType(resources, &comp.CompApprovalMatrix{}, &comp.CompApprovalMatrixList{}, "MatrixId")
+	common.RegisterType(resources, &comp.CompControl{}, &comp.CompControlList{}, "")
+	common.RegisterType(resources, &comp.CompPolicyDocument{}, &comp.CompPolicyDocumentList{}, "")
+	common.RegisterType(resources, &comp.CompApprovalMatrix{}, &comp.CompApprovalMatrixList{}, "")
 
 	// Risk Management
-	common.RegisterType(resources, &comp.CompRiskRegister{}, &comp.CompRiskRegisterList{}, "RiskId")
-	common.RegisterType(resources, &comp.CompIncident{}, &comp.CompIncidentList{}, "IncidentId")
-	common.RegisterType(resources, &comp.CompInsurancePolicy{}, &comp.CompInsurancePolicyList{}, "PolicyId")
+	common.RegisterType(resources, &comp.CompRiskRegister{}, &comp.CompRiskRegisterList{}, "")
+	common.RegisterType(resources, &comp.CompIncident{}, &comp.CompIncidentList{}, "")
+	common.RegisterType(resources, &comp.CompInsurancePolicy{}, &comp.CompInsurancePolicyList{}, "")
 
 	// Audit Management
-	common.RegisterType(resources, &comp.CompAuditSchedule{}, &comp.CompAuditScheduleList{}, "ScheduleId")
-	common.RegisterType(resources, &comp.CompAuditFinding{}, &comp.CompAuditFindingList{}, "FindingId")
-	common.RegisterType(resources, &comp.CompComplianceReport{}, &comp.CompComplianceReportList{}, "ReportId")
+	common.RegisterType(resources, &comp.CompAuditSchedule{}, &comp.CompAuditScheduleList{}, "")
+	common.RegisterType(resources, &comp.CompAuditFinding{}, &comp.CompAuditFindingList{}, "")
+	common.RegisterType(resources, &comp.CompComplianceReport{}, &comp.CompComplianceReportList{}, "")
 }
 
 func registerSysTypes(resources ifs.IResources) {
-	common.RegisterType(resources, &sys.SysModuleConfig{}, &sys.SysModuleConfigList{}, "ConfigId")
+	common.RegisterType(resources, &sys.SysModuleConfig{}, &sys.SysModuleConfigList{}, "")
 	common.RegisterType(resources, &l8api.L8ImportTemplate{}, &l8api.L8ImportTemplateList{}, "TemplateId")
 	common.RegisterType(resources, &l8events.EventRecord{}, &l8events.EventRecordList{}, "EventId")
 	common.RegisterType(resources, &l8notify.NotifyRecord{}, &l8notify.NotifyRecordList{}, "NotifyId")

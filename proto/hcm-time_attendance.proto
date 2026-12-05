@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // Timesheet represents a weekly or bi-weekly timesheet
 message Timesheet {
-  string timesheet_id = 1;
+  string timesheet_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   l8common.DateRange period = 3;
   TimesheetStatus status = 4;
@@ -141,7 +141,7 @@ enum TimeEntrySource {
 // @PrimeObject
 // LeaveRequest represents a PTO or leave request
 message LeaveRequest {
-  string request_id = 1;
+  string request_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   LeaveType leave_type = 3;
   string leave_policy_id = 4;
@@ -205,7 +205,7 @@ enum LeaveRequestStatus {
 // @PrimeObject
 // LeaveBalance represents accrued leave balances
 message LeaveBalance {
-  string balance_id = 1;
+  string balance_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string leave_policy_id = 3;
   LeaveType leave_type = 4;
@@ -240,7 +240,7 @@ message LeaveBalanceList {
 // @PrimeObject
 // LeavePolicy defines leave accrual and usage rules
 message LeavePolicy {
-  string policy_id = 1;
+  string policy_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string name = 3;
   string code = 4;
@@ -301,7 +301,7 @@ enum AccrualFrequency {
 // @PrimeObject
 // Shift represents a shift definition
 message Shift {
-  string shift_id = 1;
+  string shift_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string name = 3;
   string code = 4;
@@ -337,7 +337,7 @@ enum ShiftType {
 // @PrimeObject
 // Schedule represents an employee's work schedule
 message Schedule {
-  string schedule_id = 1;
+  string schedule_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   l8common.DateRange period = 3;
   ScheduleStatus status = 4;
@@ -376,7 +376,7 @@ message ScheduleEntry {
 // @PrimeObject
 // Holiday represents company holidays
 message Holiday {
-  string holiday_id = 1;
+  string holiday_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string name = 3;
   int64 date = 4;
@@ -407,7 +407,7 @@ enum HolidayType {
 // @PrimeObject
 // Absence represents an actual absence record
 message Absence {
-  string absence_id = 1;
+  string absence_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string leave_request_id = 3;       // Link to approved request
   int64 date = 4;

@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // SalesTarget represents a sales target/quota
 message SalesTarget {
-  string target_id = 1;
+  string target_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string salesperson_id = 3;            // Cross-ref: HCM Employee
   string territory_id = 4;
@@ -52,7 +52,7 @@ message SalesTargetList {
 // @PrimeObject
 // SalesTerritory represents a sales territory
 message SalesTerritory {
-  string territory_id = 1;
+  string territory_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   SalesTerritoryType territory_type = 4;
@@ -87,7 +87,7 @@ message SalesTerritoryAssign {
 // @PrimeObject
 // SalesCommissionPlan represents a commission plan structure
 message SalesCommissionPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   SalesCommissionType commission_type = 4;
@@ -125,7 +125,7 @@ message SalesCommissionCalc {
 // @PrimeObject
 // SalesForecast represents a sales forecast
 message SalesForecast {
-  string forecast_id = 1;
+  string forecast_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string salesperson_id = 3;            // Cross-ref: HCM Employee
   string territory_id = 4;

@@ -22,6 +22,7 @@ option go_package = "./types/comp";
 import "comp-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // =====================
 // REGULATION
@@ -30,7 +31,7 @@ import "api.proto";
 // @PrimeObject
 // CompRegulation represents a regulatory framework or standard
 message CompRegulation {
-    string regulation_id = 1;
+    string regulation_id = 1 [(l8reflect.primary_key) = 1];
     string code = 2;
     string name = 3;
     string description = 4;
@@ -108,7 +109,7 @@ message CompComplianceStatus {
 // @PrimeObject
 // CompCertification represents an organizational certification or accreditation
 message CompCertification {
-    string certification_id = 1;
+    string certification_id = 1 [(l8reflect.primary_key) = 1];
     string name = 2;
     string description = 3;
     string issuing_body = 4;

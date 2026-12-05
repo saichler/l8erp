@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "PolicyId", newDocRetentionPolicyServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newDocRetentionPolicyServiceCallback(vnic),
 		&doc.DocRetentionPolicy{}, &doc.DocRetentionPolicyList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

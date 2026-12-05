@@ -21,6 +21,7 @@ option go_package = "./types/scm";
 import "scm-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // DEMAND PLANNING MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // ScmDemandForecast represents a demand forecast for an item
 message ScmDemandForecast {
-  string forecast_id = 1;
+  string forecast_id = 1 [(l8reflect.primary_key) = 1];
   string item_id = 2;
   int64 period_start = 3;
   int64 period_end = 4;
@@ -50,7 +51,7 @@ message ScmDemandForecastList {
 // @PrimeObject
 // ScmForecastModel represents a forecasting model configuration
 message ScmForecastModel {
-  string model_id = 1;
+  string model_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   ScmForecastMethod forecast_method = 4;
@@ -68,7 +69,7 @@ message ScmForecastModelList {
 // @PrimeObject
 // ScmDemandPlan represents an overall demand plan
 message ScmDemandPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   l8common.DateRange plan_period = 4;
@@ -88,7 +89,7 @@ message ScmDemandPlanList {
 // @PrimeObject
 // ScmPromotionalPlan represents a promotional demand plan
 message ScmPromotionalPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   int64 start_date = 4;
@@ -108,7 +109,7 @@ message ScmPromotionalPlanList {
 // @PrimeObject
 // ScmNewProductPlan represents a demand plan for a new product launch
 message ScmNewProductPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string item_id = 3;
   int64 launch_date = 4;

@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // CompRiskRegister tracks identified risks in the organization
 message CompRiskRegister {
-    string risk_id = 1;
+    string risk_id = 1 [(l8reflect.primary_key) = 1];
     string code = 2;
     string title = 3;
     string description = 4;
@@ -95,7 +95,7 @@ message CompRiskAssessment {
 // @PrimeObject
 // CompIncident tracks risk events and security incidents
 message CompIncident {
-    string incident_id = 1;
+    string incident_id = 1 [(l8reflect.primary_key) = 1];
     string incident_number = 2;
     string title = 3;
     string description = 4;
@@ -163,7 +163,7 @@ message CompMitigationPlan {
 // @PrimeObject
 // CompInsurancePolicy tracks insurance coverage for risk transfer
 message CompInsurancePolicy {
-    string insurance_id = 1;
+    string insurance_id = 1 [(l8reflect.primary_key) = 1];
     string policy_number = 2;
     string name = 3;
     string description = 4;

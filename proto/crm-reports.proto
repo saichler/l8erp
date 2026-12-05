@@ -20,6 +20,7 @@ option go_package = "./types/crm";
 
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // CUSTOMER RELATIONSHIP REPORTS
@@ -39,7 +40,7 @@ enum CrmReportType {
 }
 
 message CrmReport {
-  string report_id = 1;
+  string report_id = 1 [(l8reflect.primary_key) = 1];
   CrmReportType report_type = 2;
   string title = 3;
   string period_name = 4;

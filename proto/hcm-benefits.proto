@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // BenefitPlan defines a benefit plan offering
 message BenefitPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string carrier_id = 3;
   string name = 4;
@@ -131,7 +131,7 @@ message PlanCost {
 // @PrimeObject
 // BenefitEnrollment represents an employee's enrollment in a benefit plan
 message BenefitEnrollment {
-  string enrollment_id = 1;
+  string enrollment_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string plan_id = 3;
   string coverage_option_id = 4;
@@ -220,7 +220,7 @@ enum BeneficiaryType {
 // @PrimeObject
 // Dependent for health insurance coverage
 message Dependent {
-  string dependent_id = 1;
+  string dependent_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string first_name = 3 [(l8reflect.aimask) = true];
   string middle_name = 4 [(l8reflect.aimask) = true];
@@ -258,7 +258,7 @@ enum DependentRelationship {
 // @PrimeObject
 // LifeEvent represents qualifying life events for mid-year enrollment changes
 message LifeEvent {
-  string life_event_id = 1;
+  string life_event_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   LifeEventType event_type = 3;
   int64 event_date = 4;
@@ -304,7 +304,7 @@ enum LifeEventStatus {
 // @PrimeObject
 // Carrier represents an insurance carrier
 message Carrier {
-  string carrier_id = 1;
+  string carrier_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string code = 3;
   CarrierType carrier_type = 4;
@@ -341,7 +341,7 @@ enum CarrierType {
 // @PrimeObject
 // COBRAEvent for COBRA administration
 message COBRAEvent {
-  string cobra_event_id = 1;
+  string cobra_event_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   COBRAEventType event_type = 3;
   int64 qualifying_event_date = 4;

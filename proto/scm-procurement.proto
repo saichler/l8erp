@@ -21,6 +21,7 @@ option go_package = "./types/scm";
 import "scm-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // PROCUREMENT MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // ScmPurchaseRequisition represents an internal request to purchase goods or services
 message ScmPurchaseRequisition {
-  string requisition_id = 1;
+  string requisition_id = 1 [(l8reflect.primary_key) = 1];
   string requisition_number = 2;
   string requester_id = 3;          // Cross-ref: HCM Employee
   string department_id = 4;         // Cross-ref: HCM Department
@@ -67,7 +68,7 @@ message ScmRequisitionLine {
 // @PrimeObject
 // ScmRequestForQuotation represents an RFQ sent to vendors
 message ScmRequestForQuotation {
-  string rfq_id = 1;
+  string rfq_id = 1 [(l8reflect.primary_key) = 1];
   string rfq_number = 2;
   string requisition_id = 3;
   repeated string vendor_ids = 4;
@@ -88,7 +89,7 @@ message ScmRequestForQuotationList {
 // @PrimeObject
 // ScmPurchaseOrder represents a purchase order sent to a vendor
 message ScmPurchaseOrder {
-  string purchase_order_id = 1;
+  string purchase_order_id = 1 [(l8reflect.primary_key) = 1];
   string order_number = 2;
   string vendor_id = 3;             // Cross-ref: FIN Vendor
   int64 order_date = 4;
@@ -127,7 +128,7 @@ message ScmPurchaseOrderLine {
 // @PrimeObject
 // ScmBlanketOrder represents a long-term purchase agreement with a vendor
 message ScmBlanketOrder {
-  string blanket_order_id = 1;
+  string blanket_order_id = 1 [(l8reflect.primary_key) = 1];
   string order_number = 2;
   string vendor_id = 3;
   int64 start_date = 4;
@@ -148,7 +149,7 @@ message ScmBlanketOrderList {
 // @PrimeObject
 // ScmSupplierScorecard represents a vendor performance evaluation
 message ScmSupplierScorecard {
-  string scorecard_id = 1;
+  string scorecard_id = 1 [(l8reflect.primary_key) = 1];
   string vendor_id = 2;             // Cross-ref: FIN Vendor
   l8common.DateRange evaluation_period = 3;
   double quality_score = 4;

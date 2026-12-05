@@ -21,6 +21,7 @@ option go_package = "./types/scm";
 import "scm-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // SUPPLY PLANNING MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // ScmMaterialRequirement represents a material requirement from MRP
 message ScmMaterialRequirement {
-  string requirement_id = 1;
+  string requirement_id = 1 [(l8reflect.primary_key) = 1];
   string item_id = 2;
   int64 required_date = 3;
   double required_quantity = 4;
@@ -50,7 +51,7 @@ message ScmMaterialRequirementList {
 // @PrimeObject
 // ScmDistributionRequirement represents a distribution requirement between warehouses
 message ScmDistributionRequirement {
-  string requirement_id = 1;
+  string requirement_id = 1 [(l8reflect.primary_key) = 1];
   string item_id = 2;
   string source_warehouse_id = 3;
   string destination_warehouse_id = 4;
@@ -70,7 +71,7 @@ message ScmDistributionRequirementList {
 // @PrimeObject
 // ScmSupplyPlan represents an overall supply plan
 message ScmSupplyPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   l8common.DateRange plan_period = 4;
@@ -90,7 +91,7 @@ message ScmSupplyPlanList {
 // @PrimeObject
 // ScmSupplierCollaboration represents vendor collaboration settings for an item
 message ScmSupplierCollaboration {
-  string collaboration_id = 1;
+  string collaboration_id = 1 [(l8reflect.primary_key) = 1];
   string vendor_id = 2;             // Cross-ref: FIN Vendor
   string item_id = 3;
   bool forecast_shared = 4;
@@ -110,7 +111,7 @@ message ScmSupplierCollaborationList {
 // @PrimeObject
 // ScmSafetyStock represents safety stock configuration for an item at a warehouse
 message ScmSafetyStock {
-  string safety_stock_id = 1;
+  string safety_stock_id = 1 [(l8reflect.primary_key) = 1];
   string item_id = 2;
   string warehouse_id = 3;
   double safety_stock_quantity = 4;
@@ -130,7 +131,7 @@ message ScmSafetyStockList {
 // @PrimeObject
 // ScmLeadTime represents lead time configuration for an item from a vendor
 message ScmLeadTime {
-  string lead_time_id = 1;
+  string lead_time_id = 1 [(l8reflect.primary_key) = 1];
   string item_id = 2;
   string vendor_id = 3;             // Cross-ref: FIN Vendor
   int32 lead_time_days = 4;

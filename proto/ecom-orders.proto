@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // EcomOrder represents an e-commerce order
 message EcomOrder {
-    string order_id = 1;
+    string order_id = 1 [(l8reflect.primary_key) = 1];
     string order_number = 2;
     string customer_id = 3;                 // cross-ref: EcomCustomer
     EcomOrderStatus status = 4;
@@ -115,7 +115,7 @@ message EcomOrderStatusHistory {
 // @PrimeObject
 // EcomReturn represents a return/RMA request
 message EcomReturn {
-    string return_id = 1;
+    string return_id = 1 [(l8reflect.primary_key) = 1];
     string return_number = 2;
     string order_id = 3;                    // cross-ref: EcomOrder
     string customer_id = 4;                 // cross-ref: EcomCustomer

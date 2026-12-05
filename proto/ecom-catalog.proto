@@ -22,6 +22,7 @@ option go_package = "./types/ecom";
 import "ecom-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // =====================
 // PRODUCT
@@ -30,7 +31,7 @@ import "api.proto";
 // @PrimeObject
 // EcomProduct represents a product in the e-commerce catalog
 message EcomProduct {
-    string product_id = 1;
+    string product_id = 1 [(l8reflect.primary_key) = 1];
     string sku = 2;
     string name = 3;
     string description = 4;
@@ -73,7 +74,7 @@ message EcomProductList {
 // @PrimeObject
 // EcomCategory represents a product category hierarchy
 message EcomCategory {
-    string category_id = 1;
+    string category_id = 1 [(l8reflect.primary_key) = 1];
     string name = 2;
     string description = 3;
     string parent_category_id = 4;          // self-ref: EcomCategory
@@ -101,7 +102,7 @@ message EcomCategoryList {
 // @PrimeObject
 // EcomAttribute defines custom product attributes
 message EcomAttribute {
-    string attribute_id = 1;
+    string attribute_id = 1 [(l8reflect.primary_key) = 1];
     string name = 2;
     string code = 3;
     EcomAttributeType attribute_type = 4;

@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "ReportId", newBiReportServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newBiReportServiceCallback(vnic),
 		&bi.BiReport{}, &bi.BiReportList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 	StartScheduler(vnic)

@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // EcomCustomer represents an e-commerce customer account
 message EcomCustomer {
-    string customer_id = 1;
+    string customer_id = 1 [(l8reflect.primary_key) = 1];
     string email = 2 [(l8reflect.aimask) = true];
     string first_name = 3 [(l8reflect.aimask) = true];
     string last_name = 4 [(l8reflect.aimask) = true];
@@ -92,7 +92,7 @@ message EcomCustomerAddress {
 // @PrimeObject
 // EcomWishlist represents a customer's wishlist
 message EcomWishlist {
-    string wishlist_id = 1;
+    string wishlist_id = 1 [(l8reflect.primary_key) = 1];
     string customer_id = 2;                 // cross-ref: EcomCustomer
     string name = 3;
     string description = 4;
@@ -136,7 +136,7 @@ message EcomWishlistItem {
 // @PrimeObject
 // EcomCart represents a shopping cart
 message EcomCart {
-    string cart_id = 1;
+    string cart_id = 1 [(l8reflect.primary_key) = 1];
     string customer_id = 2;                 // cross-ref: EcomCustomer (optional for guests)
     string session_id = 3 [(l8reflect.aimask) = true];
     EcomCartStatus status = 4;

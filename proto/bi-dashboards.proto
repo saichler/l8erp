@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // BiDashboard represents a dashboard
 message BiDashboard {
-  string dashboard_id = 1;
+  string dashboard_id = 1 [(l8reflect.primary_key) = 1];
   string code = 2;
   string name = 3;
   string description = 4;
@@ -78,7 +78,7 @@ message BiDashboardWidget {
 // @PrimeObject
 // BiKPI represents a Key Performance Indicator
 message BiKPI {
-  string kpi_id = 1;
+  string kpi_id = 1 [(l8reflect.primary_key) = 1];
   string code = 2;
   string name = 3;
   string description = 4;

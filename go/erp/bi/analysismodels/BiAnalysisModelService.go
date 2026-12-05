@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "ModelId", newBiAnalysisModelServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newBiAnalysisModelServiceCallback(vnic),
 		&bi.BiAnalysisModel{}, &bi.BiAnalysisModelList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

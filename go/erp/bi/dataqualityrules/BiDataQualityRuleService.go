@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "RuleId", newBiDataQualityRuleServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newBiDataQualityRuleServiceCallback(vnic),
 		&bi.BiDataQualityRule{}, &bi.BiDataQualityRuleList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

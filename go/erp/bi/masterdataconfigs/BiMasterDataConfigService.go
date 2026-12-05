@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "ConfigId", newBiMasterDataConfigServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newBiMasterDataConfigServiceCallback(vnic),
 		&bi.BiMasterDataConfig{}, &bi.BiMasterDataConfigList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

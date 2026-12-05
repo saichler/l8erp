@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // EcomPromotion represents a promotional campaign
 message EcomPromotion {
-    string promotion_id = 1;
+    string promotion_id = 1 [(l8reflect.primary_key) = 1];
     string name = 2;
     string description = 3;
     EcomPromotionType promotion_type = 4;
@@ -66,7 +66,7 @@ message EcomPromotionList {
 // @PrimeObject
 // EcomCoupon represents a discount coupon code
 message EcomCoupon {
-    string coupon_id = 1;
+    string coupon_id = 1 [(l8reflect.primary_key) = 1];
     string code = 2;
     string description = 3;
     EcomDiscountType discount_type = 4;
@@ -100,7 +100,7 @@ message EcomCouponList {
 // @PrimeObject
 // EcomPriceRule defines dynamic pricing rules
 message EcomPriceRule {
-    string rule_id = 1;
+    string rule_id = 1 [(l8reflect.primary_key) = 1];
     string name = 2;
     string description = 3;
     EcomDiscountType discount_type = 4;
@@ -132,7 +132,7 @@ message EcomPriceRuleList {
 // @PrimeObject
 // EcomShippingMethod defines available shipping options
 message EcomShippingMethod {
-    string method_id = 1;
+    string method_id = 1 [(l8reflect.primary_key) = 1];
     string name = 2;
     string description = 3;
     string carrier = 4;
@@ -167,7 +167,7 @@ message EcomShippingMethodList {
 // @PrimeObject
 // EcomPaymentMethod defines available payment options
 message EcomPaymentMethod {
-    string method_id = 1;
+    string method_id = 1 [(l8reflect.primary_key) = 1];
     string name = 2;
     string description = 3;
     string provider = 4;

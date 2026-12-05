@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // SalesCustomerHierarchy represents a hierarchical grouping of customers
 message SalesCustomerHierarchy {
-  string hierarchy_id = 1;
+  string hierarchy_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string parent_hierarchy_id = 4;
@@ -50,7 +50,7 @@ message SalesCustomerHierarchyList {
 // @PrimeObject
 // SalesCustomerSegment represents a market segment for customer classification
 message SalesCustomerSegment {
-  string segment_id = 1;
+  string segment_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   SalesSegmentType segment_type = 4;
@@ -69,7 +69,7 @@ message SalesCustomerSegmentList {
 // @PrimeObject
 // SalesCustomerContract represents a sales contract with a customer
 message SalesCustomerContract {
-  string contract_id = 1;
+  string contract_id = 1 [(l8reflect.primary_key) = 1];
   string contract_number = 2;
   string customer_id = 3;               // Cross-ref: FIN Customer
   string name = 4;
@@ -96,7 +96,7 @@ message SalesCustomerContractList {
 // @PrimeObject
 // SalesPartnerChannel represents a sales partner or distribution channel
 message SalesPartnerChannel {
-  string partner_id = 1;
+  string partner_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   SalesPartnerType partner_type = 3;
   string contact_name = 4 [(l8reflect.aimask) = true];

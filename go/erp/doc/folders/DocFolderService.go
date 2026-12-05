@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "FolderId", newDocFolderServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newDocFolderServiceCallback(vnic),
 		&doc.DocFolder{}, &doc.DocFolderList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

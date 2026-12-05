@@ -51,7 +51,7 @@ message DocAttachment {
 // @PrimeObject
 // DocTemplate represents a document template
 message DocTemplate {
-  string template_id = 1;
+  string template_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   DocTemplateType template_type = 4;
@@ -107,7 +107,7 @@ message DocTemplateField {
 // @PrimeObject
 // DocEmailCapture represents an email captured as a document
 message DocEmailCapture {
-  string capture_id = 1;
+  string capture_id = 1 [(l8reflect.primary_key) = 1];
   string document_id = 2;                   // cross-ref: DocDocument (created)
   DocEmailCaptureStatus status = 3;
   string from_address = 4 [(l8reflect.aimask) = true];
@@ -138,7 +138,7 @@ message DocEmailCaptureList {
 // @PrimeObject
 // DocScanJob represents a document scanning job
 message DocScanJob {
-  string scan_job_id = 1;
+  string scan_job_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   DocScanStatus status = 3;
   string scanner_id = 4;

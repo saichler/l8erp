@@ -22,6 +22,7 @@ option go_package = "./types/comp";
 import "comp-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // =====================
 // AUDIT SCHEDULE
@@ -30,7 +31,7 @@ import "api.proto";
 // @PrimeObject
 // CompAuditSchedule plans and tracks audit engagements
 message CompAuditSchedule {
-    string schedule_id = 1;
+    string schedule_id = 1 [(l8reflect.primary_key) = 1];
     string name = 2;
     string description = 3;
     CompAuditType audit_type = 4;
@@ -67,7 +68,7 @@ message CompAuditScheduleList {
 // @PrimeObject
 // CompAuditFinding documents issues discovered during audits
 message CompAuditFinding {
-    string finding_id = 1;
+    string finding_id = 1 [(l8reflect.primary_key) = 1];
     string audit_schedule_id = 2;              // cross-ref: CompAuditSchedule
     string finding_number = 3;
     string title = 4;
@@ -165,7 +166,7 @@ message CompAuditReport {
 // @PrimeObject
 // CompComplianceReport provides periodic compliance status reporting
 message CompComplianceReport {
-    string report_id = 1;
+    string report_id = 1 [(l8reflect.primary_key) = 1];
     string report_number = 2;
     string title = 3;
     string report_type = 4;                    // Quarterly, Annual, Ad-hoc

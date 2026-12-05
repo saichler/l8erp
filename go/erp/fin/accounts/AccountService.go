@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "AccountId", newAccountServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newAccountServiceCallback(vnic),
 		&fin.Account{}, &fin.AccountList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

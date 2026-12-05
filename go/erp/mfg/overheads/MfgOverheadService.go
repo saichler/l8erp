@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "OverheadId", newMfgOverheadServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newMfgOverheadServiceCallback(vnic),
 		&mfg.MfgOverhead{}, &mfg.MfgOverheadList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // DocRetentionPolicy defines document retention rules
 message DocRetentionPolicy {
-  string policy_id = 1;
+  string policy_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string code = 4;
@@ -61,7 +61,7 @@ message DocRetentionPolicyList {
 // @PrimeObject
 // DocLegalHold represents a legal hold on documents
 message DocLegalHold {
-  string hold_id = 1;
+  string hold_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string matter_id = 4;
@@ -117,7 +117,7 @@ message DocAccessLog {
 // @PrimeObject
 // DocArchiveJob represents a document archiving job
 message DocArchiveJob {
-  string job_id = 1;
+  string job_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   DocArchiveStatus status = 4;

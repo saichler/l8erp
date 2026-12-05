@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // SalesDeliveryOrder represents a delivery/shipment to a customer
 message SalesDeliveryOrder {
-  string delivery_order_id = 1;
+  string delivery_order_id = 1 [(l8reflect.primary_key) = 1];
   string delivery_number = 2;
   string sales_order_id = 3;
   string customer_id = 4;               // Cross-ref: FIN Customer

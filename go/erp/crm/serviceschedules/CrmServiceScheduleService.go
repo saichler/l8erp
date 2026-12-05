@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "ScheduleId", newCrmServiceScheduleServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newCrmServiceScheduleServiceCallback(vnic),
 		&crm.CrmServiceSchedule{}, &crm.CrmServiceScheduleList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

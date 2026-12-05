@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "RuleId", newPrjApprovalRuleServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newPrjApprovalRuleServiceCallback(vnic),
 		&prj.PrjApprovalRule{}, &prj.PrjApprovalRuleList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

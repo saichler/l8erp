@@ -20,6 +20,7 @@ option go_package = "./types/fin";
 
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // FINANCIAL REPORTS
@@ -42,7 +43,7 @@ enum FinReportType {
 // --- Request/Response Types ---
 
 message FinReport {
-  string report_id = 1;
+  string report_id = 1 [(l8reflect.primary_key) = 1];
   FinReportType report_type = 2;
   string fiscal_period_id = 3;
   string fiscal_year_id = 4;

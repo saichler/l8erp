@@ -21,6 +21,7 @@ option go_package = "./types/crm";
 import "crm-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // OPPORTUNITY MANAGEMENT MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // CrmOpportunity represents a sales opportunity
 message CrmOpportunity {
-  string opportunity_id = 1;
+  string opportunity_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string account_id = 3;                   // cross-ref: CrmAccount
   string primary_contact_id = 4;           // cross-ref: CrmContact
@@ -63,7 +64,7 @@ message CrmOpportunityList {
 // @PrimeObject
 // CrmOppStage represents a sales stage definition
 message CrmOppStage {
-  string stage_id = 1;
+  string stage_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   int32 sequence = 4;

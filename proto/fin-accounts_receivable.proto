@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // Customer represents a customer entity
 message Customer {
-  string customer_id = 1;
+  string customer_id = 1 [(l8reflect.primary_key) = 1];
   string customer_number = 2;
   string name = 3;
   string legal_name = 4;
@@ -74,7 +74,7 @@ message CustomerContact {
 // @PrimeObject
 // SalesInvoice represents a customer invoice
 message SalesInvoice {
-  string invoice_id = 1;
+  string invoice_id = 1 [(l8reflect.primary_key) = 1];
   string invoice_number = 2;
   string customer_id = 3;
   int64 invoice_date = 4;
@@ -124,7 +124,7 @@ message SalesInvoiceLine {
 // @PrimeObject
 // CustomerPayment represents a payment received from a customer
 message CustomerPayment {
-  string payment_id = 1;
+  string payment_id = 1 [(l8reflect.primary_key) = 1];
   string customer_id = 2;
   int64 payment_date = 3;
   l8common.Money amount = 4;
@@ -158,7 +158,7 @@ message PaymentApplication {
 // @PrimeObject
 // CreditMemo represents a credit issued to a customer
 message CreditMemo {
-  string credit_memo_id = 1;
+  string credit_memo_id = 1 [(l8reflect.primary_key) = 1];
   string memo_number = 2;
   string customer_id = 3;
   string original_invoice_id = 4;
@@ -179,7 +179,7 @@ message CreditMemoList {
 // @PrimeObject
 // DunningLetter represents a collection notice sent to a customer
 message DunningLetter {
-  string letter_id = 1;
+  string letter_id = 1 [(l8reflect.primary_key) = 1];
   string customer_id = 2;
   DunningLevel dunning_level = 3;
   int64 letter_date = 4;

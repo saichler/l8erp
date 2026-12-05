@@ -21,6 +21,7 @@ option go_package = "./types/fin";
 import "fin-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // FIXED ASSETS MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // Asset represents a fixed asset
 message Asset {
-  string asset_id = 1;
+  string asset_id = 1 [(l8reflect.primary_key) = 1];
   string asset_number = 2;
   string name = 3;
   string description = 4;
@@ -66,7 +67,7 @@ message AssetList {
 // @PrimeObject
 // AssetCategory represents a category for grouping assets
 message AssetCategory {
-  string category_id = 1;
+  string category_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string code = 3;
   string description = 4;

@@ -21,6 +21,7 @@ option go_package = "./types/mfg";
 import "mfg-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // STANDARD COST MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // MfgStandardCost represents standard costs for an item
 message MfgStandardCost {
-  string cost_id = 1;
+  string cost_id = 1 [(l8reflect.primary_key) = 1];
   string item_id = 2;                    // cross-ref: SCM Item
   string cost_version = 3;
   int64 effective_date = 4;
@@ -55,7 +56,7 @@ message MfgStandardCostList {
 // @PrimeObject
 // MfgCostRollup represents a cost rollup calculation
 message MfgCostRollup {
-  string rollup_id = 1;
+  string rollup_id = 1 [(l8reflect.primary_key) = 1];
   string rollup_number = 2;
   string description = 3;
   string cost_version = 4;
@@ -119,7 +120,7 @@ message MfgCostVariance {
 // @PrimeObject
 // MfgOverhead represents an overhead cost definition
 message MfgOverhead {
-  string overhead_id = 1;
+  string overhead_id = 1 [(l8reflect.primary_key) = 1];
   string code = 2;
   string name = 3;
   string description = 4;

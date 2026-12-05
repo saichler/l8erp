@@ -21,6 +21,7 @@ option go_package = "./types/scm";
 import "scm-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // WAREHOUSE MANAGEMENT MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // ScmWarehouse represents a physical warehouse or storage facility
 message ScmWarehouse {
-  string warehouse_id = 1;
+  string warehouse_id = 1 [(l8reflect.primary_key) = 1];
   string code = 2;
   string name = 3;
   ScmWarehouseType warehouse_type = 4;
@@ -66,7 +67,7 @@ message ScmBin {
 // @PrimeObject
 // ScmReceivingOrder represents the receipt of goods into a warehouse
 message ScmReceivingOrder {
-  string receiving_order_id = 1;
+  string receiving_order_id = 1 [(l8reflect.primary_key) = 1];
   string purchase_order_id = 2;     // Cross-ref: SCM PurchaseOrder
   string warehouse_id = 3;
   int64 receiving_date = 4;
@@ -135,7 +136,7 @@ message ScmShipTask {
 // @PrimeObject
 // ScmWavePlan represents a wave planning batch for order fulfillment
 message ScmWavePlan {
-  string wave_plan_id = 1;
+  string wave_plan_id = 1 [(l8reflect.primary_key) = 1];
   string warehouse_id = 2;
   int64 plan_date = 3;
   ScmTaskStatus status = 4;
@@ -157,7 +158,7 @@ message ScmWavePlanList {
 // @PrimeObject
 // ScmDockSchedule represents a scheduled dock appointment for shipping/receiving
 message ScmDockSchedule {
-  string schedule_id = 1;
+  string schedule_id = 1 [(l8reflect.primary_key) = 1];
   string warehouse_id = 2;
   string dock_number = 3;
   int64 schedule_date = 4;

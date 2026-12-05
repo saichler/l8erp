@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "DirectDepositId", newDirectDepositServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newDirectDepositServiceCallback(vnic),
 		&hcm.DirectDeposit{}, &hcm.DirectDepositList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

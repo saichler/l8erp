@@ -21,6 +21,7 @@ option go_package = "./types/scm";
 import "scm-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // INVENTORY MANAGEMENT MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // ScmItem represents an inventory item or product
 message ScmItem {
-  string item_id = 1;
+  string item_id = 1 [(l8reflect.primary_key) = 1];
   string item_number = 2;
   string name = 3;
   string description = 4;
@@ -62,7 +63,7 @@ message ScmItemList {
 // @PrimeObject
 // ScmItemCategory represents a category for grouping items
 message ScmItemCategory {
-  string category_id = 1;
+  string category_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string parent_category_id = 4;
@@ -121,7 +122,7 @@ message ScmSerialNumber {
 // @PrimeObject
 // ScmCycleCount represents an inventory cycle count
 message ScmCycleCount {
-  string cycle_count_id = 1;
+  string cycle_count_id = 1 [(l8reflect.primary_key) = 1];
   string warehouse_id = 2;
   int64 count_date = 3;
   ScmTaskStatus status = 4;

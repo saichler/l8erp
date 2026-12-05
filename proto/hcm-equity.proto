@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // EquityGrant represents stock/equity grants
 message EquityGrant {
-  string grant_id = 1;
+  string grant_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string plan_id = 3;
   EquityGrantType grant_type = 4;
@@ -129,7 +129,7 @@ message VestingMilestone {
 // @PrimeObject
 // CompensationStatement represents a total compensation statement
 message CompensationStatement {
-  string statement_id = 1;
+  string statement_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   int32 statement_year = 3;
   int64 as_of_date = 4;
@@ -178,7 +178,7 @@ message CompensationStatementList {
 // @PrimeObject
 // MarketBenchmark for compensation benchmarking
 message MarketBenchmark {
-  string benchmark_id = 1;
+  string benchmark_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string job_id = 3;
   string job_title = 4;

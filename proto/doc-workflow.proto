@@ -50,7 +50,7 @@ message DocCheckout {
 // @PrimeObject
 // DocApprovalWorkflow represents a document approval workflow
 message DocApprovalWorkflow {
-  string workflow_id = 1;
+  string workflow_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string document_id = 4;                   // cross-ref: DocDocument

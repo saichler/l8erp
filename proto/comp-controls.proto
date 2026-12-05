@@ -22,6 +22,7 @@ option go_package = "./types/comp";
 import "comp-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // =====================
 // CONTROL
@@ -30,7 +31,7 @@ import "api.proto";
 // @PrimeObject
 // CompControl represents an internal control activity
 message CompControl {
-    string control_id = 1;
+    string control_id = 1 [(l8reflect.primary_key) = 1];
     string code = 2;
     string name = 3;
     string description = 4;
@@ -89,7 +90,7 @@ message CompControlAssessment {
 // @PrimeObject
 // CompPolicyDocument represents an organizational policy or procedure
 message CompPolicyDocument {
-    string policy_id = 1;
+    string policy_id = 1 [(l8reflect.primary_key) = 1];
     string code = 2;
     string title = 3;
     string description = 4;
@@ -123,7 +124,7 @@ message CompPolicyDocumentList {
 // @PrimeObject
 // CompApprovalMatrix defines approval authorities and thresholds
 message CompApprovalMatrix {
-    string matrix_id = 1;
+    string matrix_id = 1 [(l8reflect.primary_key) = 1];
     string name = 2;
     string description = 3;
     string transaction_type = 4;               // e.g., "Purchase Order", "Expense Report"

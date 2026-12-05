@@ -21,6 +21,7 @@ option go_package = "./types/prj";
 import "prj-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // PROJECT ANALYTICS MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // PrjStatusReport represents a project status report
 message PrjStatusReport {
-  string status_id = 1;
+  string status_id = 1 [(l8reflect.primary_key) = 1];
   string project_id = 2;                   // cross-ref: PrjProject
   int64 report_date = 3;
   int64 period_start = 4;
@@ -120,7 +121,7 @@ message PrjResourceForecast {
 // @PrimeObject
 // PrjPortfolioView represents a portfolio-level view of projects
 message PrjPortfolioView {
-  string view_id = 1;
+  string view_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   repeated string project_ids = 4;         // cross-ref: PrjProject
@@ -149,7 +150,7 @@ message PrjPortfolioViewList {
 // @PrimeObject
 // PrjProjectKPI represents key performance indicators for a project
 message PrjProjectKPI {
-  string kpi_id = 1;
+  string kpi_id = 1 [(l8reflect.primary_key) = 1];
   string project_id = 2;                   // cross-ref: PrjProject
   string kpi_name = 3;
   string kpi_category = 4;

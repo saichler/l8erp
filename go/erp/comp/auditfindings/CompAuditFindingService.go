@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "FindingId", newCompAuditFindingServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newCompAuditFindingServiceCallback(vnic),
 		&comp.CompAuditFinding{}, &comp.CompAuditFindingList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

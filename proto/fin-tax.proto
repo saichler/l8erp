@@ -21,6 +21,7 @@ option go_package = "./types/fin";
 import "fin-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // TAX MANAGEMENT MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // TaxCode represents a tax code configuration
 message TaxCode {
-  string tax_code_id = 1;
+  string tax_code_id = 1 [(l8reflect.primary_key) = 1];
   string code = 2;
   string name = 3;
   string description = 4;
@@ -51,7 +52,7 @@ message TaxCodeList {
 // @PrimeObject
 // TaxJurisdiction represents a tax jurisdiction
 message TaxJurisdiction {
-  string jurisdiction_id = 1;
+  string jurisdiction_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string code = 3;
   JurisdictionLevel level = 4;
@@ -71,7 +72,7 @@ message TaxJurisdictionList {
 // @PrimeObject
 // TaxRule defines tax calculation rules for a code and jurisdiction
 message TaxRule {
-  string rule_id = 1;
+  string rule_id = 1 [(l8reflect.primary_key) = 1];
   string tax_code_id = 2;
   string jurisdiction_id = 3;
   string name = 4;
@@ -93,7 +94,7 @@ message TaxRuleList {
 // @PrimeObject
 // TaxExemption represents a tax exemption for a customer or vendor
 message TaxExemption {
-  string exemption_id = 1;
+  string exemption_id = 1 [(l8reflect.primary_key) = 1];
   string tax_code_id = 2;
   string customer_id = 3;
   string vendor_id = 4;

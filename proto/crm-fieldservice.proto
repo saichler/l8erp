@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // CrmServiceOrder represents a field service work order
 message CrmServiceOrder {
-  string order_id = 1;
+  string order_id = 1 [(l8reflect.primary_key) = 1];
   string order_number = 2;
   CrmServiceOrderType order_type = 3;
   CrmServiceOrderStatus status = 4;
@@ -66,7 +66,7 @@ message CrmServiceOrderList {
 // @PrimeObject
 // CrmTechnician represents a field service technician
 message CrmTechnician {
-  string technician_id = 1;
+  string technician_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;                  // cross-ref: HCM Employee
   string name = 3 [(l8reflect.aimask) = true];
   string email = 4 [(l8reflect.aimask) = true];
@@ -91,7 +91,7 @@ message CrmTechnicianList {
 // @PrimeObject
 // CrmServiceContract represents a service contract
 message CrmServiceContract {
-  string contract_id = 1;
+  string contract_id = 1 [(l8reflect.primary_key) = 1];
   string contract_number = 2;
   string account_id = 3;                   // cross-ref: CrmAccount
   CrmContractType contract_type = 4;
@@ -121,7 +121,7 @@ message CrmServiceContractList {
 // @PrimeObject
 // CrmServiceSchedule represents a technician's schedule
 message CrmServiceSchedule {
-  string schedule_id = 1;
+  string schedule_id = 1 [(l8reflect.primary_key) = 1];
   string technician_id = 2;                // cross-ref: CrmTechnician
   int64 schedule_date = 3;
   int64 start_time = 4;

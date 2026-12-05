@@ -22,6 +22,7 @@ import "fin-common.proto";
 import "fin-tax.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // GENERAL LEDGER MESSAGES
@@ -30,7 +31,7 @@ import "api.proto";
 // @PrimeObject
 // Account represents a GL account in the chart of accounts
 message Account {
-  string account_id = 1;
+  string account_id = 1 [(l8reflect.primary_key) = 1];
   string account_number = 2;
   string name = 3;
   string description = 4;
@@ -54,7 +55,7 @@ message AccountList {
 // @PrimeObject
 // JournalEntry represents a general journal entry
 message JournalEntry {
-  string journal_entry_id = 1;
+  string journal_entry_id = 1 [(l8reflect.primary_key) = 1];
   string entry_number = 2;
   int64 entry_date = 3;
   string fiscal_period_id = 4;
@@ -98,7 +99,7 @@ message JournalEntryLine {
 // @PrimeObject
 // FiscalYear represents an accounting fiscal year
 message FiscalYear {
-  string fiscal_year_id = 1;
+  string fiscal_year_id = 1 [(l8reflect.primary_key) = 1];
   string year_name = 2;
   int64 start_date = 3;
   int64 end_date = 4;
@@ -130,7 +131,7 @@ message FiscalPeriod {
 // @PrimeObject
 // Currency represents a currency definition
 message Currency {
-  string currency_id = 1;
+  string currency_id = 1 [(l8reflect.primary_key) = 1];
   string code = 2;              // ISO 4217 (e.g., USD, EUR)
   string name = 3;
   string symbol = 4;            // e.g., $, €, £
@@ -147,7 +148,7 @@ message CurrencyList {
 // @PrimeObject
 // ExchangeRate represents a currency exchange rate
 message ExchangeRate {
-  string exchange_rate_id = 1;
+  string exchange_rate_id = 1 [(l8reflect.primary_key) = 1];
   string from_currency_id = 2;
   string to_currency_id = 3;
   double rate = 4;

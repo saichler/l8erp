@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // CrmAccount represents a customer or prospect account
 message CrmAccount {
-  string account_id = 1;
+  string account_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   CrmAccountType account_type = 3;
   CrmAccountStatus status = 4;
@@ -63,7 +63,7 @@ message CrmAccountList {
 // @PrimeObject
 // CrmContact represents a contact person at an account
 message CrmContact {
-  string contact_id = 1;
+  string contact_id = 1 [(l8reflect.primary_key) = 1];
   string account_id = 2;                   // cross-ref: CrmAccount
   string first_name = 3 [(l8reflect.aimask) = true];
   string last_name = 4 [(l8reflect.aimask) = true];
@@ -95,7 +95,7 @@ message CrmContactList {
 // @PrimeObject
 // CrmInteraction represents an interaction with an account or contact
 message CrmInteraction {
-  string interaction_id = 1;
+  string interaction_id = 1 [(l8reflect.primary_key) = 1];
   string account_id = 2;                   // cross-ref: CrmAccount
   string contact_id = 3;                   // cross-ref: CrmContact
   CrmInteractionType interaction_type = 4;
@@ -120,7 +120,7 @@ message CrmInteractionList {
 // @PrimeObject
 // CrmRelationship represents a relationship between accounts
 message CrmRelationship {
-  string relationship_id = 1;
+  string relationship_id = 1 [(l8reflect.primary_key) = 1];
   string account_id = 2;                   // cross-ref: CrmAccount
   string related_account_id = 3;           // cross-ref: CrmAccount
   CrmRelationshipType relationship_type = 4;

@@ -22,6 +22,7 @@ import "prj-common.proto";
 import "prj-analytics.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // PROJECT PLANNING MESSAGES
@@ -30,7 +31,7 @@ import "api.proto";
 // @PrimeObject
 // PrjProject represents a project
 message PrjProject {
-  string project_id = 1;
+  string project_id = 1 [(l8reflect.primary_key) = 1];
   string code = 2;
   string name = 3;
   string description = 4;
@@ -75,7 +76,7 @@ message PrjProjectList {
 // @PrimeObject
 // PrjProjectTemplate represents a project template
 message PrjProjectTemplate {
-  string template_id = 1;
+  string template_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   PrjProjectType project_type = 4;

@@ -21,6 +21,7 @@ option go_package = "./types/prj";
 import "prj-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // PROJECT BILLING MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // PrjBillingRate represents a billing rate configuration
 message PrjBillingRate {
-  string rate_id = 1;
+  string rate_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string project_id = 4;                   // cross-ref: PrjProject (optional, null for global)
@@ -55,7 +56,7 @@ message PrjBillingRateList {
 // @PrimeObject
 // PrjBillingSchedule represents a project billing schedule
 message PrjBillingSchedule {
-  string schedule_id = 1;
+  string schedule_id = 1 [(l8reflect.primary_key) = 1];
   string project_id = 2;                   // cross-ref: PrjProject
   string name = 3;
   string description = 4;
@@ -100,7 +101,7 @@ message PrjBillingMilestone {
 // @PrimeObject
 // PrjProjectInvoice represents a project invoice
 message PrjProjectInvoice {
-  string invoice_id = 1;
+  string invoice_id = 1 [(l8reflect.primary_key) = 1];
   string project_id = 2;                   // cross-ref: PrjProject
   string customer_id = 3;                  // cross-ref: FIN Customer
   string invoice_number = 4;
@@ -155,7 +156,7 @@ message PrjInvoiceLine {
 // @PrimeObject
 // PrjRevenueRecognition represents revenue recognition for a project
 message PrjRevenueRecognition {
-  string recognition_id = 1;
+  string recognition_id = 1 [(l8reflect.primary_key) = 1];
   string project_id = 2;                   // cross-ref: PrjProject
   string invoice_id = 3;                   // cross-ref: PrjProjectInvoice
   int64 recognition_date = 4;
@@ -183,7 +184,7 @@ message PrjRevenueRecognitionList {
 // @PrimeObject
 // PrjProjectBudget represents a project budget
 message PrjProjectBudget {
-  string budget_id = 1;
+  string budget_id = 1 [(l8reflect.primary_key) = 1];
   string project_id = 2;                   // cross-ref: PrjProject
   string name = 3;
   string description = 4;

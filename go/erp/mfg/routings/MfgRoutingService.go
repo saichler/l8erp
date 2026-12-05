@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "RoutingId", newMfgRoutingServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newMfgRoutingServiceCallback(vnic),
 		&mfg.MfgRouting{}, &mfg.MfgRoutingList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

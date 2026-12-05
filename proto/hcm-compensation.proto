@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // SalaryGrade represents salary bands
 message SalaryGrade {
-  string grade_id = 1;
+  string grade_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string salary_structure_id = 3;
   string grade_code = 4;
@@ -57,7 +57,7 @@ message SalaryGradeList {
 // @PrimeObject
 // SalaryStructure represents the overall pay structure
 message SalaryStructure {
-  string structure_id = 1;
+  string structure_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string name = 3;
   string code = 4;
@@ -79,7 +79,7 @@ message SalaryStructureList {
 // @PrimeObject
 // EmployeeCompensation represents an employee's compensation record
 message EmployeeCompensation {
-  string compensation_id = 1;
+  string compensation_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   CompensationType compensation_type = 3;
   l8common.Money base_salary = 4 [(l8reflect.aimask) = true];
@@ -113,7 +113,7 @@ enum CompensationType {
 // @PrimeObject
 // MeritIncrease represents merit planning records
 message MeritIncrease {
-  string increase_id = 1;
+  string increase_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string merit_cycle_id = 3;
   l8common.Money current_salary = 4 [(l8reflect.aimask) = true];
@@ -164,7 +164,7 @@ enum MeritIncreaseStatus {
 // @PrimeObject
 // MeritCycle represents a merit planning cycle
 message MeritCycle {
-  string cycle_id = 1;
+  string cycle_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string name = 3;
   int32 year = 4;
@@ -195,7 +195,7 @@ enum MeritCycleStatus {
 // @PrimeObject
 // BonusPlan represents a bonus program
 message BonusPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string name = 3;
   string code = 4;
@@ -265,7 +265,7 @@ enum BonusFundingType {
 // @PrimeObject
 // BonusPayment represents an individual bonus award
 message BonusPayment {
-  string payment_id = 1;
+  string payment_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string bonus_plan_id = 3;
   BonusPlanType bonus_type = 4;

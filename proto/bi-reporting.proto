@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // BiReport represents a report definition
 message BiReport {
-  string report_id = 1;
+  string report_id = 1 [(l8reflect.primary_key) = 1];
   string code = 2;
   string name = 3;
   string description = 4;
@@ -62,7 +62,7 @@ message BiReportList {
 // @PrimeObject
 // BiReportTemplate represents a report template
 message BiReportTemplate {
-  string template_id = 1;
+  string template_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   BiReportType report_type = 4;

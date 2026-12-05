@@ -21,6 +21,7 @@ option go_package = "./types/sales";
 import "sales-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // SALES ORDER MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // SalesQuotation represents a sales quote sent to a customer
 message SalesQuotation {
-  string quotation_id = 1;
+  string quotation_id = 1 [(l8reflect.primary_key) = 1];
   string quotation_number = 2;
   string customer_id = 3;               // Cross-ref: FIN Customer
   string salesperson_id = 4;            // Cross-ref: HCM Employee
@@ -73,7 +74,7 @@ message SalesQuotationLine {
 // @PrimeObject
 // SalesOrder represents a confirmed customer order
 message SalesOrder {
-  string sales_order_id = 1;
+  string sales_order_id = 1 [(l8reflect.primary_key) = 1];
   string order_number = 2;
   string customer_id = 3;               // Cross-ref: FIN Customer
   string salesperson_id = 4;            // Cross-ref: HCM Employee
@@ -148,7 +149,7 @@ message SalesBackOrder {
 // @PrimeObject
 // SalesReturnOrder represents a customer return request
 message SalesReturnOrder {
-  string return_order_id = 1;
+  string return_order_id = 1 [(l8reflect.primary_key) = 1];
   string return_number = 2;
   string sales_order_id = 3;
   string customer_id = 4;               // Cross-ref: FIN Customer

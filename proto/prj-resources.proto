@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // PrjResourcePool represents a pool of resources
 message PrjResourcePool {
-  string pool_id = 1;
+  string pool_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string manager_id = 4;                   // cross-ref: HCM Employee
@@ -49,7 +49,7 @@ message PrjResourcePoolList {
 // @PrimeObject
 // PrjResource represents a project resource
 message PrjResource {
-  string resource_id = 1;
+  string resource_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2 [(l8reflect.aimask) = true];
   string employee_id = 3;                  // cross-ref: HCM Employee
   string pool_id = 4;                      // cross-ref: PrjResourcePool
@@ -91,7 +91,7 @@ message PrjResourceSkill {
 // @PrimeObject
 // PrjAllocation represents resource allocation to a project
 message PrjAllocation {
-  string allocation_id = 1;
+  string allocation_id = 1 [(l8reflect.primary_key) = 1];
   string project_id = 2;                   // cross-ref: PrjProject
   string resource_id = 3;                  // cross-ref: PrjResource
   string task_id = 4;                      // cross-ref: PrjTask (optional)
@@ -117,7 +117,7 @@ message PrjAllocationList {
 // @PrimeObject
 // PrjBooking represents a resource booking request
 message PrjBooking {
-  string booking_id = 1;
+  string booking_id = 1 [(l8reflect.primary_key) = 1];
   string project_id = 2;                   // cross-ref: PrjProject
   string resource_id = 3;                  // cross-ref: PrjResource
   string requested_by = 4;                 // cross-ref: HCM Employee
@@ -144,7 +144,7 @@ message PrjBookingList {
 // @PrimeObject
 // PrjCapacityPlan represents resource capacity planning
 message PrjCapacityPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string pool_id = 4;                      // cross-ref: PrjResourcePool
@@ -167,7 +167,7 @@ message PrjCapacityPlanList {
 // @PrimeObject
 // PrjUtilization represents resource utilization tracking
 message PrjUtilization {
-  string utilization_id = 1;
+  string utilization_id = 1 [(l8reflect.primary_key) = 1];
   string resource_id = 2;                  // cross-ref: PrjResource
   string project_id = 3;                   // cross-ref: PrjProject (optional)
   int64 period_start = 4;

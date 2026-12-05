@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "LeadTimeId", newLeadTimeServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newLeadTimeServiceCallback(vnic),
 		&scm.ScmLeadTime{}, &scm.ScmLeadTimeList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

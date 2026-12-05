@@ -21,6 +21,7 @@ option go_package = "./types/mfg";
 import "mfg-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // MRP (MATERIAL REQUIREMENTS PLANNING) MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // MfgMrpRun represents an MRP run/regeneration
 message MfgMrpRun {
-  string run_id = 1;
+  string run_id = 1 [(l8reflect.primary_key) = 1];
   string run_number = 2;
   string description = 3;
   MfgMrpStatus status = 4;
@@ -81,7 +82,7 @@ message MfgMrpRequirement {
 // @PrimeObject
 // MfgCapacityPlan represents a capacity planning run
 message MfgCapacityPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string plan_number = 2;
   string description = 3;
   MfgScheduleStatus status = 4;
@@ -124,7 +125,7 @@ message MfgCapacityLoad {
 // @PrimeObject
 // MfgProdSchedule represents a production schedule
 message MfgProdSchedule {
-  string schedule_id = 1;
+  string schedule_id = 1 [(l8reflect.primary_key) = 1];
   string schedule_number = 2;
   string description = 3;
   MfgScheduleType schedule_type = 4;

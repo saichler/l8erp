@@ -8,20 +8,20 @@ import (
 
 func registerLendTypes(resources ifs.IResources) {
 	// Products
-	common.RegisterType(resources, &lend.LendProduct{}, &lend.LendProductList{}, "ProductId")
+	common.RegisterType(resources, &lend.LendProduct{}, &lend.LendProductList{}, "")
 
 	// Applications
-	common.RegisterType(resources, &lend.LendApplication{}, &lend.LendApplicationList{}, "ApplicationId")
+	common.RegisterType(resources, &lend.LendApplication{}, &lend.LendApplicationList{}, "")
 
 	// Loans
-	common.RegisterType(resources, &lend.Loan{}, &lend.LoanList{}, "LoanId")
+	common.RegisterType(resources, &lend.Loan{}, &lend.LoanList{}, "")
 
 	// Credit Lines
-	common.RegisterType(resources, &lend.CreditLine{}, &lend.CreditLineList{}, "CreditLineId")
+	common.RegisterType(resources, &lend.CreditLine{}, &lend.CreditLineList{}, "")
 
 	// Payments
-	common.RegisterType(resources, &lend.LendPayment{}, &lend.LendPaymentList{}, "PaymentId")
+	common.RegisterType(resources, &lend.LendPayment{}, &lend.LendPaymentList{}, "")
 
 	// Collateral
-	common.RegisterType(resources, &lend.LendCollateral{}, &lend.LendCollateralList{}, "CollateralId")
+	common.RegisterType(resources, &lend.LendCollateral{}, &lend.LendCollateralList{}, "")
 }

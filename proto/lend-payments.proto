@@ -21,6 +21,7 @@ option go_package = "./types/lend";
 import "lend-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // LENDING PAYMENTS
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // LendPayment represents a payment received against a loan or credit line
 message LendPayment {
-  string payment_id = 1;
+  string payment_id = 1 [(l8reflect.primary_key) = 1];
   string payment_number = 2;
   string loan_id = 3;
   string credit_line_id = 4;

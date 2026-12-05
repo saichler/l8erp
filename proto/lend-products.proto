@@ -21,6 +21,7 @@ option go_package = "./types/lend";
 import "lend-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // LOAN PRODUCTS
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // LendProduct defines a loan product template with terms, rates, and fee structures
 message LendProduct {
-  string product_id = 1;
+  string product_id = 1 [(l8reflect.primary_key) = 1];
   string product_code = 2;
   string name = 3;
   string description = 4;

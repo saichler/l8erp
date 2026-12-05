@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "ForecastId", newForecastServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newForecastServiceCallback(vnic),
 		&fin.Forecast{}, &fin.ForecastList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

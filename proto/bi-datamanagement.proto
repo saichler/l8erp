@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // BiDataSource represents a data source configuration
 message BiDataSource {
-  string source_id = 1;
+  string source_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   BiDataSourceType source_type = 4;
@@ -57,7 +57,7 @@ message BiDataSourceList {
 // @PrimeObject
 // BiETLJob represents an ETL job definition
 message BiETLJob {
-  string job_id = 1;
+  string job_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string source_id = 4;                     // cross-ref: BiDataSource
@@ -105,7 +105,7 @@ message BiETLSchedule {
 // @PrimeObject
 // BiDataQualityRule represents a data quality rule
 message BiDataQualityRule {
-  string rule_id = 1;
+  string rule_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string data_source_id = 4;                // cross-ref: BiDataSource
@@ -133,7 +133,7 @@ message BiDataQualityRuleList {
 // @PrimeObject
 // BiMasterDataConfig represents master data management configuration
 message BiMasterDataConfig {
-  string config_id = 1;
+  string config_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string entity_type = 4;                   // CUSTOMER, PRODUCT, VENDOR, etc.
@@ -158,7 +158,7 @@ message BiMasterDataConfigList {
 // @PrimeObject
 // BiDataGovernance represents data governance policy
 message BiDataGovernance {
-  string governance_id = 1;
+  string governance_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string data_domain = 4;

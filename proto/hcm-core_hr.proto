@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // Employee is the master employee record
 message Employee {
-  string employee_id = 1;
+  string employee_id = 1 [(l8reflect.primary_key) = 1];
   string employee_number = 2;  // Company-assigned employee number
 
   // Personal information
@@ -105,7 +105,7 @@ enum EmploymentStatus {
 // @PrimeObject
 // Organization represents a company or business unit
 message Organization {
-  string organization_id = 1;
+  string organization_id = 1 [(l8reflect.primary_key) = 1];
   string parent_organization_id = 2;  // For hierarchies
   string name = 3;
   string code = 4;                    // Short code
@@ -140,7 +140,7 @@ enum OrganizationType {
 // @PrimeObject
 // Department represents a department within an organization
 message Department {
-  string department_id = 1;
+  string department_id = 1 [(l8reflect.primary_key) = 1];
   string organization_id = 2;
   string parent_department_id = 3;  // For hierarchies
   string name = 4;
@@ -163,7 +163,7 @@ message DepartmentList {
 // @PrimeObject
 // Position represents a specific job position (a seat to be filled)
 message Position {
-  string position_id = 1;
+  string position_id = 1 [(l8reflect.primary_key) = 1];
   string job_id = 2;
   string department_id = 3;
   string organization_id = 4;
@@ -208,7 +208,7 @@ message PayGrade {
 // @PrimeObject
 // Job represents a job definition (template for positions)
 message Job {
-  string job_id = 1;
+  string job_id = 1 [(l8reflect.primary_key) = 1];
   string job_code = 2;
   string title = 3;
   string job_family_id = 4;
@@ -239,7 +239,7 @@ message JobList {
 // @PrimeObject
 // JobFamily groups related jobs
 message JobFamily {
-  string job_family_id = 1;
+  string job_family_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string code = 3;
   string description = 4;
@@ -255,7 +255,7 @@ message JobFamilyList {
 // @PrimeObject
 // EmployeeDocument represents documents attached to an employee record
 message EmployeeDocument {
-  string document_id = 1;
+  string document_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   DocumentType document_type = 3;
   string name = 4;
@@ -299,7 +299,7 @@ enum DocumentType {
 // @PrimeObject
 // ComplianceRecord for I-9, EEO, and other compliance tracking
 message ComplianceRecord {
-  string record_id = 1;
+  string record_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   ComplianceType compliance_type = 3;
   string status = 4;

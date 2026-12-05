@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "ViewId", newPrjPortfolioViewServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newPrjPortfolioViewServiceCallback(vnic),
 		&prj.PrjPortfolioView{}, &prj.PrjPortfolioViewList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

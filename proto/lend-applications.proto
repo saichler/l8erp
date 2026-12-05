@@ -30,7 +30,7 @@ import "decorators.proto";
 // @PrimeObject
 // LendApplication represents a loan or credit application with review workflow
 message LendApplication {
-  string application_id = 1;
+  string application_id = 1 [(l8reflect.primary_key) = 1];
   string application_number = 2;
   string product_id = 3;
   string customer_id = 4;

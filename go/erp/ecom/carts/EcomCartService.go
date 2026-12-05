@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "CartId", newEcomCartServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newEcomCartServiceCallback(vnic),
 		&ecom.EcomCart{}, &ecom.EcomCartList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

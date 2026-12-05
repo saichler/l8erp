@@ -21,6 +21,7 @@ option go_package = "./types/fin";
 import "fin-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // BUDGETING AND PLANNING MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // Budget represents a financial budget
 message Budget {
-  string budget_id = 1;
+  string budget_id = 1 [(l8reflect.primary_key) = 1];
   string budget_name = 2;
   string description = 3;
   BudgetType budget_type = 4;
@@ -97,7 +98,7 @@ message BudgetScenario {
 // @PrimeObject
 // CapitalExpenditure represents a capital expenditure request
 message CapitalExpenditure {
-  string capex_id = 1;
+  string capex_id = 1 [(l8reflect.primary_key) = 1];
   string project_name = 2;
   string description = 3;
   string department_id = 4;
@@ -124,7 +125,7 @@ message CapitalExpenditureList {
 // @PrimeObject
 // Forecast represents a financial forecast
 message Forecast {
-  string forecast_id = 1;
+  string forecast_id = 1 [(l8reflect.primary_key) = 1];
   string forecast_name = 2;
   string description = 3;
   ForecastType forecast_type = 4;

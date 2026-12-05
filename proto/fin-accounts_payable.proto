@@ -31,7 +31,7 @@ import "decorators.proto";
 // @PrimeObject
 // Vendor represents a supplier or vendor entity
 message Vendor {
-  string vendor_id = 1;
+  string vendor_id = 1 [(l8reflect.primary_key) = 1];
   string vendor_number = 2;
   string name = 3;
   string legal_name = 4;
@@ -75,7 +75,7 @@ message VendorContact {
 // @PrimeObject
 // PurchaseInvoice represents a vendor invoice
 message PurchaseInvoice {
-  string invoice_id = 1;
+  string invoice_id = 1 [(l8reflect.primary_key) = 1];
   string invoice_number = 2;
   string vendor_id = 3;
   int64 invoice_date = 4;
@@ -127,7 +127,7 @@ message PurchaseInvoiceLine {
 // @PrimeObject
 // PaymentSchedule represents a scheduled payment for a vendor invoice
 message PaymentSchedule {
-  string schedule_id = 1;
+  string schedule_id = 1 [(l8reflect.primary_key) = 1];
   string vendor_id = 2;
   string invoice_id = 3;
   int64 scheduled_date = 4;
@@ -146,7 +146,7 @@ message PaymentScheduleList {
 // @PrimeObject
 // VendorPayment represents a payment made to a vendor
 message VendorPayment {
-  string payment_id = 1;
+  string payment_id = 1 [(l8reflect.primary_key) = 1];
   string vendor_id = 2;
   int64 payment_date = 3;
   l8common.Money amount = 4;
@@ -179,7 +179,7 @@ message PaymentAllocation {
 // @PrimeObject
 // VendorStatement represents a periodic statement for a vendor
 message VendorStatement {
-  string statement_id = 1;
+  string statement_id = 1 [(l8reflect.primary_key) = 1];
   string vendor_id = 2;
   int64 statement_date = 3;
   int64 period_start = 4;

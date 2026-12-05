@@ -77,7 +77,7 @@ func ActivateReportService(serviceName string, serviceArea byte, creds, dbname s
 	vnic ifs.IVNic, accessors ReportAccessors,
 	serviceItem proto.Message, serviceItemList proto.Message) {
 
-	sla := NewOrmSLA(serviceName, serviceArea, "ReportId",
+	sla := NewOrmSLA(serviceName, serviceArea, "",
 		NewReportCallback(accessors), serviceItem, serviceItemList)
 	ActivateService(sla, creds, dbname, vnic)
 }

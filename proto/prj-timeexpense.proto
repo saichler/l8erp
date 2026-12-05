@@ -21,6 +21,7 @@ option go_package = "./types/prj";
 import "prj-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // TIME & EXPENSE MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // PrjTimesheet represents a timesheet
 message PrjTimesheet {
-  string timesheet_id = 1;
+  string timesheet_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;                  // cross-ref: HCM Employee
   int64 week_start_date = 3;
   int64 week_end_date = 4;
@@ -74,7 +75,7 @@ message PrjTimesheetEntry {
 // @PrimeObject
 // PrjExpenseReport represents an expense report
 message PrjExpenseReport {
-  string report_id = 1;
+  string report_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;                  // cross-ref: HCM Employee
   string project_id = 3;                   // cross-ref: PrjProject
   string report_number = 4;
@@ -126,7 +127,7 @@ message PrjExpenseEntry {
 // @PrimeObject
 // PrjApprovalRule represents an approval rule configuration
 message PrjApprovalRule {
-  string rule_id = 1;
+  string rule_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   PrjApprovalType approval_type = 4;
@@ -151,7 +152,7 @@ message PrjApprovalRuleList {
 // @PrimeObject
 // PrjExpenseCategory represents an expense category
 message PrjExpenseCategory {
-  string category_id = 1;
+  string category_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string parent_category_id = 4;           // cross-ref: PrjExpenseCategory
@@ -175,7 +176,7 @@ message PrjExpenseCategoryList {
 // @PrimeObject
 // PrjExpensePolicy represents expense policy rules
 message PrjExpensePolicy {
-  string policy_id = 1;
+  string policy_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   l8common.Money daily_meal_limit = 4;

@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "MatrixId", newCompApprovalMatrixServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newCompApprovalMatrixServiceCallback(vnic),
 		&comp.CompApprovalMatrix{}, &comp.CompApprovalMatrixList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

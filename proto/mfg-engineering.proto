@@ -21,6 +21,7 @@ option go_package = "./types/mfg";
 import "mfg-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // BILL OF MATERIALS (BOM) MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // MfgBom represents a bill of materials for a manufactured item
 message MfgBom {
-  string bom_id = 1;
+  string bom_id = 1 [(l8reflect.primary_key) = 1];
   string bom_number = 2;
   string item_id = 3;                    // cross-ref: SCM Item (finished good)
   string description = 4;
@@ -77,7 +78,7 @@ message MfgBomLine {
 // @PrimeObject
 // MfgRouting represents a manufacturing routing/process
 message MfgRouting {
-  string routing_id = 1;
+  string routing_id = 1 [(l8reflect.primary_key) = 1];
   string routing_number = 2;
   string item_id = 3;                    // cross-ref: SCM Item
   string description = 4;
@@ -126,7 +127,7 @@ message MfgRoutingOperation {
 // @PrimeObject
 // MfgEngChangeOrder represents an engineering change order (ECO)
 message MfgEngChangeOrder {
-  string change_order_id = 1;
+  string change_order_id = 1 [(l8reflect.primary_key) = 1];
   string eco_number = 2;
   string title = 3;
   string description = 4;

@@ -8,33 +8,33 @@ import (
 
 func registerSalesTypes(resources ifs.IResources) {
 	// Customer Management
-	common.RegisterType(resources, &sales.SalesCustomerHierarchy{}, &sales.SalesCustomerHierarchyList{}, "HierarchyId")
-	common.RegisterType(resources, &sales.SalesCustomerSegment{}, &sales.SalesCustomerSegmentList{}, "SegmentId")
-	common.RegisterType(resources, &sales.SalesCustomerContract{}, &sales.SalesCustomerContractList{}, "ContractId")
-	common.RegisterType(resources, &sales.SalesPartnerChannel{}, &sales.SalesPartnerChannelList{}, "PartnerId")
+	common.RegisterType(resources, &sales.SalesCustomerHierarchy{}, &sales.SalesCustomerHierarchyList{}, "")
+	common.RegisterType(resources, &sales.SalesCustomerSegment{}, &sales.SalesCustomerSegmentList{}, "")
+	common.RegisterType(resources, &sales.SalesCustomerContract{}, &sales.SalesCustomerContractList{}, "")
+	common.RegisterType(resources, &sales.SalesPartnerChannel{}, &sales.SalesPartnerChannelList{}, "")
 
 	// Orders
-	common.RegisterType(resources, &sales.SalesQuotation{}, &sales.SalesQuotationList{}, "QuotationId")
-	common.RegisterType(resources, &sales.SalesOrder{}, &sales.SalesOrderList{}, "SalesOrderId")
-	common.RegisterType(resources, &sales.SalesReturnOrder{}, &sales.SalesReturnOrderList{}, "ReturnOrderId")
+	common.RegisterType(resources, &sales.SalesQuotation{}, &sales.SalesQuotationList{}, "")
+	common.RegisterType(resources, &sales.SalesOrder{}, &sales.SalesOrderList{}, "")
+	common.RegisterType(resources, &sales.SalesReturnOrder{}, &sales.SalesReturnOrderList{}, "")
 
 	// Pricing
-	common.RegisterType(resources, &sales.SalesPriceList{}, &sales.SalesPriceListList{}, "PriceListId")
-	common.RegisterType(resources, &sales.SalesDiscountRule{}, &sales.SalesDiscountRuleList{}, "RuleId")
-	common.RegisterType(resources, &sales.SalesPromotionalPrice{}, &sales.SalesPromotionalPriceList{}, "PromoId")
+	common.RegisterType(resources, &sales.SalesPriceList{}, &sales.SalesPriceListList{}, "")
+	common.RegisterType(resources, &sales.SalesDiscountRule{}, &sales.SalesDiscountRuleList{}, "")
+	common.RegisterType(resources, &sales.SalesPromotionalPrice{}, &sales.SalesPromotionalPriceList{}, "")
 
 	// Shipping and Delivery
-	common.RegisterType(resources, &sales.SalesDeliveryOrder{}, &sales.SalesDeliveryOrderList{}, "DeliveryOrderId")
+	common.RegisterType(resources, &sales.SalesDeliveryOrder{}, &sales.SalesDeliveryOrderList{}, "")
 
 	// Billing
-	common.RegisterType(resources, &sales.SalesBillingSchedule{}, &sales.SalesBillingScheduleList{}, "ScheduleId")
-	common.RegisterType(resources, &sales.SalesRevenueSchedule{}, &sales.SalesRevenueScheduleList{}, "ScheduleId")
+	common.RegisterType(resources, &sales.SalesBillingSchedule{}, &sales.SalesBillingScheduleList{}, "")
+	common.RegisterType(resources, &sales.SalesRevenueSchedule{}, &sales.SalesRevenueScheduleList{}, "")
 
 	// Analytics
-	common.RegisterType(resources, &sales.SalesTarget{}, &sales.SalesTargetList{}, "TargetId")
-	common.RegisterType(resources, &sales.SalesTerritory{}, &sales.SalesTerritoryList{}, "TerritoryId")
-	common.RegisterType(resources, &sales.SalesCommissionPlan{}, &sales.SalesCommissionPlanList{}, "PlanId")
-	common.RegisterType(resources, &sales.SalesForecast{}, &sales.SalesForecastList{}, "ForecastId")
+	common.RegisterType(resources, &sales.SalesTarget{}, &sales.SalesTargetList{}, "")
+	common.RegisterType(resources, &sales.SalesTerritory{}, &sales.SalesTerritoryList{}, "")
+	common.RegisterType(resources, &sales.SalesCommissionPlan{}, &sales.SalesCommissionPlanList{}, "")
+	common.RegisterType(resources, &sales.SalesForecast{}, &sales.SalesForecastList{}, "")
 	// Reports
-	common.RegisterType(resources, &sales.SalesReport{}, &sales.SalesReportList{}, "ReportId")
+	common.RegisterType(resources, &sales.SalesReport{}, &sales.SalesReportList{}, "")
 }

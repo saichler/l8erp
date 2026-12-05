@@ -21,6 +21,7 @@ option go_package = "./types/crm";
 import "crm-common.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // ============================================================================
 // MARKETING MESSAGES
@@ -29,7 +30,7 @@ import "api.proto";
 // @PrimeObject
 // CrmCampaign represents a marketing campaign
 message CrmCampaign {
-  string campaign_id = 1;
+  string campaign_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   CrmCampaignType campaign_type = 3;
   CrmCampaignStatus status = 4;
@@ -73,7 +74,7 @@ message CrmCampaignMember {
 // @PrimeObject
 // CrmEmailTemplate represents an email template
 message CrmEmailTemplate {
-  string template_id = 1;
+  string template_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string subject = 4;
@@ -97,7 +98,7 @@ message CrmEmailTemplateList {
 // @PrimeObject
 // CrmMarketingList represents a marketing/mailing list
 message CrmMarketingList {
-  string list_id = 1;
+  string list_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string list_type = 4;

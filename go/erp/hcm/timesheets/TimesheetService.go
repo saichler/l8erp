@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "TimesheetId", newTimesheetServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newTimesheetServiceCallback(vnic),
 		&hcm.Timesheet{}, &hcm.TimesheetList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

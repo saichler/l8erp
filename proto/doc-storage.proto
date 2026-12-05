@@ -25,6 +25,7 @@ import "doc-integration.proto";
 import "doc-compliance.proto";
 import "l8common.proto";
 import "api.proto";
+import "decorators.proto";
 
 // =====================
 // DOCUMENT
@@ -33,7 +34,7 @@ import "api.proto";
 // @PrimeObject
 // DocDocument represents a document in the repository
 message DocDocument {
-  string document_id = 1;
+  string document_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   DocDocumentType document_type = 4;
@@ -78,7 +79,7 @@ message DocDocumentList {
 // @PrimeObject
 // DocFolder represents a folder in the document hierarchy
 message DocFolder {
-  string folder_id = 1;
+  string folder_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string parent_folder_id = 4;              // cross-ref: DocFolder (self)
@@ -105,7 +106,7 @@ message DocFolderList {
 // @PrimeObject
 // DocCategory represents a document category for classification
 message DocCategory {
-  string category_id = 1;
+  string category_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string parent_category_id = 4;            // cross-ref: DocCategory (self)
@@ -129,7 +130,7 @@ message DocCategoryList {
 // @PrimeObject
 // DocTag represents a tag for document labeling
 message DocTag {
-  string tag_id = 1;
+  string tag_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string color = 4;

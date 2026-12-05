@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "WorkflowId", newDocApprovalWorkflowServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newDocApprovalWorkflowServiceCallback(vnic),
 		&doc.DocApprovalWorkflow{}, &doc.DocApprovalWorkflowList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

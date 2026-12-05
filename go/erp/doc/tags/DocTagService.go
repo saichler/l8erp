@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "TagId", newDocTagServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newDocTagServiceCallback(vnic),
 		&doc.DocTag{}, &doc.DocTagList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "TemplateId", newImportTemplateServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newImportTemplateServiceCallback(vnic),
 		&l8api.L8ImportTemplate{}, &l8api.L8ImportTemplateList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }

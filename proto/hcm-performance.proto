@@ -32,7 +32,7 @@ import "decorators.proto";
 // @PrimeObject
 // PerformanceReview represents a performance evaluation
 message PerformanceReview {
-  string review_id = 1;
+  string review_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string reviewer_id = 3;
   ReviewCycle review_cycle = 4;
@@ -122,7 +122,7 @@ message GoalRating {
 // @PrimeObject
 // Goal represents an employee goal
 message Goal {
-  string goal_id = 1;
+  string goal_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;
   string parent_goal_id = 3;         // For cascading goals
   string title = 4;
@@ -216,7 +216,7 @@ message GoalComment {
 // @PrimeObject
 // SuccessionPlan for succession planning
 message SuccessionPlan {
-  string plan_id = 1;
+  string plan_id = 1 [(l8reflect.primary_key) = 1];
   string position_id = 2;            // Key position being planned for
   string incumbent_id = 3;           // Current holder
   SuccessionPlanStatus status = 4;
@@ -272,7 +272,7 @@ enum ReadinessLevel {
 // @PrimeObject
 // CareerPath represents career development paths
 message CareerPath {
-  string career_path_id = 1;
+  string career_path_id = 1 [(l8reflect.primary_key) = 1];
   string name = 2;
   string description = 3;
   string job_family_id = 4;
@@ -300,7 +300,7 @@ message CareerPathStep {
 // @PrimeObject
 // Feedback for 360-degree feedback
 message Feedback {
-  string feedback_id = 1;
+  string feedback_id = 1 [(l8reflect.primary_key) = 1];
   string employee_id = 2;            // Employee receiving feedback
   string provider_id = 3;            // Employee giving feedback
   FeedbackType feedback_type = 4;

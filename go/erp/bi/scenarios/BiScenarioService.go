@@ -25,7 +25,7 @@ const (
 )
 
 func Activate(creds, dbname string, vnic ifs.IVNic) {
-	sla := common.NewOrmSLA(ServiceName, ServiceArea, "ScenarioId", newBiScenarioServiceCallback(vnic),
+	sla := common.NewOrmSLA(ServiceName, ServiceArea, "", newBiScenarioServiceCallback(vnic),
 		&bi.BiScenario{}, &bi.BiScenarioList{})
 	common.ActivateService(sla, creds, dbname, vnic)
 }
