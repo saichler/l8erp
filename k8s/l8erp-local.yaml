@@ -212,7 +212,7 @@ metadata:
     app: erp-chat-orm
 spec:
   serviceName: erp-chat-orm
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: erp-chat-orm
@@ -221,6 +221,14 @@ spec:
       labels:
         app: erp-chat-orm
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-orm
       imagePullSecrets:
         - name: harbor-pull
       initContainers:
@@ -261,13 +269,14 @@ spec:
 
 # erp-chat: chat instances (l8ai): single writers of their conversations
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   namespace: l8erp
   name: erp-chat
   labels:
     app: erp-chat
 spec:
+  serviceName: erp-chat
   replicas: 3
   selector:
     matchLabels:
@@ -277,6 +286,14 @@ spec:
       labels:
         app: erp-chat
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat
       terminationGracePeriodSeconds: 30
       imagePullSecrets:
         - name: harbor-pull
@@ -318,14 +335,15 @@ spec:
 
 # erp-chat-router: chat router (l8ai): conversation index + public chat services
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   namespace: l8erp
   name: erp-chat-router
   labels:
     app: erp-chat-router
 spec:
-  replicas: 2
+  serviceName: erp-chat-router
+  replicas: 3
   selector:
     matchLabels:
       app: erp-chat-router
@@ -334,6 +352,14 @@ spec:
       labels:
         app: erp-chat-router
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-router
       imagePullSecrets:
         - name: harbor-pull
       initContainers:
@@ -374,14 +400,15 @@ spec:
 
 # erp-chat-users: chat users (l8ai): presence and groups
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   namespace: l8erp
   name: erp-chat-users
   labels:
     app: erp-chat-users
 spec:
-  replicas: 2
+  serviceName: erp-chat-users
+  replicas: 3
   selector:
     matchLabels:
       app: erp-chat-users
@@ -390,6 +417,14 @@ spec:
       labels:
         app: erp-chat-users
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-users
       imagePullSecrets:
         - name: harbor-pull
       initContainers:
@@ -430,14 +465,15 @@ spec:
 
 # erp-chat-agent: Tanto, the AI agent (l8ai ChatAgent)
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   namespace: l8erp
   name: erp-chat-agent
   labels:
     app: erp-chat-agent
 spec:
-  replicas: 1
+  serviceName: erp-chat-agent
+  replicas: 3
   selector:
     matchLabels:
       app: erp-chat-agent
@@ -446,6 +482,14 @@ spec:
       labels:
         app: erp-chat-agent
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-agent
       imagePullSecrets:
         - name: harbor-pull
       initContainers:

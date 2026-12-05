@@ -275,7 +275,7 @@ metadata:
     app: erp-chat-orm
 spec:
   serviceName: erp-chat-orm
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: erp-chat-orm
@@ -284,6 +284,14 @@ spec:
       labels:
         app: erp-chat-orm
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-orm
       imagePullSecrets:
         - name: harbor-pull
       initContainers:
@@ -345,16 +353,15 @@ spec:
       labels:
         app: erp-chat
     spec:
-      terminationGracePeriodSeconds: 30
+      # Exactly one pod of this set per node.
       affinity:
         podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              podAffinityTerm:
-                topologyKey: kubernetes.io/hostname
-                labelSelector:
-                  matchLabels:
-                    app: erp-chat
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat
+      terminationGracePeriodSeconds: 30
       imagePullSecrets:
         - name: harbor-pull
       initContainers:
@@ -407,7 +414,7 @@ metadata:
     app: erp-chat-router
 spec:
   serviceName: erp-chat-router
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: erp-chat-router
@@ -416,15 +423,14 @@ spec:
       labels:
         app: erp-chat-router
     spec:
+      # Exactly one pod of this set per node.
       affinity:
         podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              podAffinityTerm:
-                topologyKey: kubernetes.io/hostname
-                labelSelector:
-                  matchLabels:
-                    app: erp-chat-router
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-router
       imagePullSecrets:
         - name: harbor-pull
       initContainers:
@@ -477,7 +483,7 @@ metadata:
     app: erp-chat-users
 spec:
   serviceName: erp-chat-users
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: erp-chat-users
@@ -486,15 +492,14 @@ spec:
       labels:
         app: erp-chat-users
     spec:
+      # Exactly one pod of this set per node.
       affinity:
         podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              podAffinityTerm:
-                topologyKey: kubernetes.io/hostname
-                labelSelector:
-                  matchLabels:
-                    app: erp-chat-users
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-users
       imagePullSecrets:
         - name: harbor-pull
       initContainers:
@@ -547,7 +552,7 @@ metadata:
     app: erp-chat-agent
 spec:
   serviceName: erp-chat-agent
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: erp-chat-agent
@@ -556,6 +561,14 @@ spec:
       labels:
         app: erp-chat-agent
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-agent
       imagePullSecrets:
         - name: harbor-pull
       initContainers:

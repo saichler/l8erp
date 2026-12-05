@@ -239,6 +239,14 @@ spec:
       labels:
         app: erp-chat-orm
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-orm
       initContainers:
         # Wait for the vnet on this node before starting: services connect to
         # $NODE_IP and panic if the vnet does not answer their first requests.
@@ -289,7 +297,7 @@ metadata:
     app: erp-chat
 spec:
   serviceName: erp-chat
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: erp-chat
@@ -298,6 +306,14 @@ spec:
       labels:
         app: erp-chat
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat
       terminationGracePeriodSeconds: 30
       initContainers:
         # Wait for the vnet on this node before starting: services connect to
@@ -349,7 +365,7 @@ metadata:
     app: erp-chat-router
 spec:
   serviceName: erp-chat-router
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: erp-chat-router
@@ -358,6 +374,14 @@ spec:
       labels:
         app: erp-chat-router
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-router
       initContainers:
         # Wait for the vnet on this node before starting: services connect to
         # $NODE_IP and panic if the vnet does not answer their first requests.
@@ -408,7 +432,7 @@ metadata:
     app: erp-chat-users
 spec:
   serviceName: erp-chat-users
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: erp-chat-users
@@ -417,6 +441,14 @@ spec:
       labels:
         app: erp-chat-users
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-users
       initContainers:
         # Wait for the vnet on this node before starting: services connect to
         # $NODE_IP and panic if the vnet does not answer their first requests.
@@ -476,6 +508,14 @@ spec:
       labels:
         app: erp-chat-agent
     spec:
+      # Exactly one pod of this set per node.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app: erp-chat-agent
       initContainers:
         # Wait for the vnet on this node before starting: services connect to
         # $NODE_IP and panic if the vnet does not answer their first requests.
