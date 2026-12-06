@@ -149,15 +149,16 @@ test.describe('mobile view system', () => {
                     }
                     await item.first().click();
 
-                    // Wait for the view to show up -- its wrapper class or its
-                    // drawn content -- instead of a fixed pause; whatever is on
-                    // screen when the wait ends is what gets reported below.
+                    // Wait for the view to DRAW, not just for its wrapper class: the
+                    // wrapper is applied at once, but the delegated desktop component
+                    // renders after its data fetch. Waiting on "wrapper OR content" let
+                    // the check run in between and report a slow render as a failure.
+                    // If the content never appears the wait ends and the result is
+                    // reported below, with the wrapper/no-wrapper distinction intact.
                     await expect
-                        .poll(() => container.evaluate((el, a) =>
-                            el.classList.contains(`layer8m-${a.t}-container`) ||
-                            el.querySelector(a.m) !== null,
-                            { t: view, m: INNER_MARKER[view] || '*' }).catch(() => false),
-                        { timeout: 10000 })
+                        .poll(() => container.evaluate((el, m) => el.querySelector(m) !== null,
+                            INNER_MARKER[view] || '*').catch(() => false),
+                        { timeout: 15000 })
                         .toBe(true)
                         .catch(() => undefined);
 

@@ -130,7 +130,9 @@ test.describe('marketing site', () => {
         const { page, close } = await open(browser, `${M}/architecture.html`);
         try {
             await page.locator('.nav-buttons .demo-button', { hasText: 'Live Demo' }).click();
-            await expect(page).toHaveURL(/index\.html#demo$/);
+            // The web server redirects index.html to the directory URL, so the landing
+            // page is /marketing/ or /marketing/index.html depending on the server.
+            await expect(page).toHaveURL(/\/marketing\/(index\.html)?#demo$/);
             await expectDemoModal(page);
         } finally {
             await close();
