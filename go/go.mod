@@ -3,7 +3,7 @@ module github.com/saichler/l8erp/go
 go 1.26.1
 
 require (
-	github.com/saichler/l8ai v0.0.0-20261208004039-258190d8629d
+	github.com/saichler/l8ai v0.0.0-20261210144912-e7e17e7d6715
 	github.com/saichler/l8bus v0.0.0-20261204050235-83a59657e18d
 	github.com/saichler/l8common v0.0.0-20261204181142-7e0d0878e3da
 	github.com/saichler/l8logfusion v0.0.0-20261118162808-17ffabc9f0dd
@@ -11,7 +11,7 @@ require (
 	github.com/saichler/l8test v0.0.0-20261201043628-9b7498083929
 	github.com/saichler/l8types v0.0.0-20261204175906-923dba4d0d33
 	github.com/saichler/l8utils v0.0.0-20261129195105-946ce3488c5a
-	github.com/saichler/l8web v0.0.0-20261120204925-7dad0334c0fa
+	github.com/saichler/l8web v0.0.0-20261210144859-875c1698ffc2
 	google.golang.org/protobuf v1.36.12
 )
 
