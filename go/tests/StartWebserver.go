@@ -41,7 +41,7 @@ func startWebServer(port int, nic ifs.IVNic) ifs.IWebServer {
 		Host:           "localhost",
 		Port:           port,
 		Authentication: true,
-		Prefix:         nic.Resources().WebPrefix(),
+		Prefix:         "/erp/", // the prefix the mock uploader posts to (l8secure erp.json)
 		CertDomain:     domain,
 		CertPrivate:    private,
 	}
