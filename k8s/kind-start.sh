@@ -88,6 +88,16 @@ kind create cluster --name "${CLUSTER_NAME}" --config "${SCRIPT_DIR}/${KIND_CONF
 echo "Waiting for nodes to be Ready..."
 "${KUBECTL[@]}" wait --for=condition=Ready nodes --all --timeout=120s
 
+# When the host's /etc/hosts maps the registry to loopback, the nodes inherit
+# that answer and dial themselves. Point them at the host (the kind network
+# gateway) instead.
+for node in $(kind get nodes --name "${CLUSTER_NAME}"); do
+  if docker exec "${node}" getent ahostsv4 "${REGISTRY%:*}" | grep -q '^127\.'; then
+    GATEWAY="$(docker exec "${node}" sh -c "ip -4 route show default | awk '{print \$3}'")"
+    docker exec "${node}" sh -c "echo '${GATEWAY} ${REGISTRY%:*}' >> /etc/hosts"
+  fi
+done
+
 # Images are pulled from Harbor (imagePullPolicy: Always) with the credentials
 # mounted above; push changed images to registry.layer-8.dev:44443/erp before
 # starting. No `kind load`.

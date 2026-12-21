@@ -13,7 +13,7 @@ import { ENV } from '../../fixtures/env';
 import { Api } from '../../fixtures/api';
 import { DesktopNav } from '../../pages/DesktopNav';
 import { Popup } from '../../pages/Popup';
-import { Chat, TANTO, createConversation, openUserPage, postMessages } from '../../pages/Chat';
+import { Chat, TANTO, createAgentConversation, createConversation, openUserPage, postMessages } from '../../pages/Chat';
 
 const LLM_TIMEOUT = 240_000;
 const LIVE_TIMEOUT = 30_000;
@@ -168,6 +168,28 @@ test.describe('chat bubble', () => {
         expect(reply, `Tanto's answer does not state the ${employees} employees: ${reply}`)
             .toMatch(new RegExp(`\\b${employees}\\b`));
         await expect(chat.panel().locator('.l8chat-typing')).toBeHidden();
+        assertNoPageErrors(consoleErrors);
+    });
+
+    test('Tanto answers an @web weather question from the web', async ({ app, api, consoleErrors }) => {
+        test.setTimeout(LLM_TIMEOUT + 60_000);
+        // A conversation of its own: other specs talk to Tanto in parallel.
+        const title = unique('web');
+        await createAgentConversation(api, ENV.user, title);
+        const chat = new Chat(app);
+        await chat.open();
+        await chat.peer(TANTO).click();
+        await chat.conversation(title).click();
+        await expect(chat.threadTitle()).toHaveText(title);
+        const answers = chat.panel().locator('.l8chat-msg-agent');
+        await chat.send('@web what is the san jose weather this week?');
+        await expect(answers, 'Tanto never answered').toHaveCount(1, { timeout: LLM_TIMEOUT });
+        const reply = (await answers.last().locator('.l8chat-msg-body').innerText()).trim();
+        // The model's channel markers and private reasoning must not leak.
+        expect(reply, `model internals in the answer: ${reply}`).not.toMatch(/to=(user|self)|assistant to=/);
+        // A real forecast: temperatures, from the weather source the agent is told to use.
+        expect(reply, `no temperature in the answer: ${reply}`).toMatch(/\d+\s*°\s*[FC]/);
+        expect(reply, `the answer does not cite the weather source: ${reply}`).toMatch(/wttr\.in/i);
         assertNoPageErrors(consoleErrors);
     });
 });
