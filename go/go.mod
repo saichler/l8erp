@@ -3,7 +3,7 @@ module github.com/saichler/l8erp/go
 go 1.27.3
 
 require (
-	github.com/saichler/l8ai v0.0.0-20261220152434-2fd727027387
+	github.com/saichler/l8ai v0.0.0-20261221004112-f0e61ffa207f
 	github.com/saichler/l8bus v0.0.0-20261213184717-2eaffbdc44a1
 	github.com/saichler/l8common v0.0.0-20261204181142-7e0d0878e3da
 	github.com/saichler/l8logfusion v0.0.0-20261118162808-17ffabc9f0dd
